@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Sku** | Pointer to **string** | The SKU of the item for which historical prices should be retrieved. | 
+**Sku** | Pointer to **string** | The SKU of the item for which price records should be retrieved. | 
 **History** | Pointer to [**[]History**](History.md) |  | 
 
 ## Methods

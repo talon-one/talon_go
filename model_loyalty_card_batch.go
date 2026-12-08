@@ -20,8 +20,10 @@ type LoyaltyCardBatch struct {
 	// ID of the loyalty card batch.
 	BatchId *string `json:"batchId,omitempty"`
 	// Status of the loyalty cards in the batch.
-	Status           *string                `json:"status,omitempty"`
-	CardCodeSettings *CodeGeneratorSettings `json:"cardCodeSettings,omitempty"`
+	Status *string `json:"status,omitempty"`
+	// Set values for the [custom attributes](https://docs.talon.one/docs/dev/concepts/attributes#custom-attributes) of a loyalty card. These attributes must be created in the Campaign Manager before their values can be updated through this endpoint.
+	Attributes       *map[string]interface{} `json:"attributes,omitempty"`
+	CardCodeSettings *CodeGeneratorSettings  `json:"cardCodeSettings,omitempty"`
 }
 
 // NewLoyaltyCardBatch instantiates a new LoyaltyCardBatch object
@@ -134,6 +136,38 @@ func (o *LoyaltyCardBatch) SetStatus(v string) {
 	o.Status = &v
 }
 
+// GetAttributes returns the Attributes field value if set, zero value otherwise.
+func (o *LoyaltyCardBatch) GetAttributes() map[string]interface{} {
+	if o == nil || o.Attributes == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+	return *o.Attributes
+}
+
+// GetAttributesOk returns a tuple with the Attributes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *LoyaltyCardBatch) GetAttributesOk() (*map[string]interface{}, bool) {
+	if o == nil || o.Attributes == nil {
+		return nil, false
+	}
+	return o.Attributes, true
+}
+
+// HasAttributes returns a boolean if a field has been set.
+func (o *LoyaltyCardBatch) HasAttributes() bool {
+	if o != nil && o.Attributes != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetAttributes gets a reference to the given map[string]interface{} and assigns it to the Attributes field.
+func (o *LoyaltyCardBatch) SetAttributes(v map[string]interface{}) {
+	o.Attributes = &v
+}
+
 // GetCardCodeSettings returns the CardCodeSettings field value if set, zero value otherwise.
 func (o *LoyaltyCardBatch) GetCardCodeSettings() CodeGeneratorSettings {
 	if o == nil || o.CardCodeSettings == nil {
@@ -176,6 +210,9 @@ func (o LoyaltyCardBatch) MarshalJSON() ([]byte, error) {
 	}
 	if o.Status != nil {
 		toSerialize["status"] = o.Status
+	}
+	if o.Attributes != nil {
+		toSerialize["attributes"] = o.Attributes
 	}
 	if o.CardCodeSettings != nil {
 		toSerialize["cardCodeSettings"] = o.CardCodeSettings

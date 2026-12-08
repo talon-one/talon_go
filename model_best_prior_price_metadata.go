@@ -13,7 +13,7 @@ import (
 	"encoding/json"
 )
 
-// BestPriorPriceMetadata Auxiliary data for found price observation.
+// BestPriorPriceMetadata Auxiliary data for the found price record.
 type BestPriorPriceMetadata struct {
 	// Details about campaigns that influenced the final price.
 	InfluencingCampaignDetails []InfluencingCampaignDetails `json:"influencingCampaignDetails"`

@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **Type** | Pointer to **string** | Identifies the block variant and determines which additional properties are present in it. | 
 **Tags** | Pointer to **[]string** | Semantic labels attached to this block. | [optional] [readonly] 
 **Operator** | Pointer to **string** | &#x60;setTo&#x60; sets the expiry to an exact date; &#x60;laterBy&#x60; extends the current expiry by a relative duration. | 
-**Program** | Pointer to [**UpdateLoyaltyPointsExpiryBlockProgram**](UpdateLoyaltyPointsExpiryBlock_program.md) |  | 
+**Program** | Pointer to [**LoyaltyProgramBlockReference**](LoyaltyProgramBlockReference.md) |  | 
 **Recipient** | Pointer to **string** | The customer profile whose points are affected. &#x60;Current&#x60; targets the customer in the current session; &#x60;Advocate&#x60; targets the person who invited their friend via referral program. | 
 **Subledger** | Pointer to **string** | The name of the subledger whose points&#39; expiry is changed. Can be empty if this block targets the loyalty program&#39;s main ledger instead of a subledger. | 
 **Value** | Pointer to [**map[string]interface{}**](.md) | An absolute expiry date (ISO 8601) when &#x60;operator&#x60; is &#x60;setTo&#x60;, or a relative duration (e.g. &#x60;30D&#x60;) when &#x60;operator&#x60; is &#x60;laterBy&#x60;. | 
@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 
 ### NewUpdateLoyaltyPointsExpiryBlock
 
-`func NewUpdateLoyaltyPointsExpiryBlock(type_ string, operator string, program UpdateLoyaltyPointsExpiryBlockProgram, recipient string, subledger string, value map[string]interface{}, ) *UpdateLoyaltyPointsExpiryBlock`
+`func NewUpdateLoyaltyPointsExpiryBlock(type_ string, operator string, program LoyaltyProgramBlockReference, recipient string, subledger string, value map[string]interface{}, ) *UpdateLoyaltyPointsExpiryBlock`
 
 NewUpdateLoyaltyPointsExpiryBlock instantiates a new UpdateLoyaltyPointsExpiryBlock object
 This constructor will assign default values to properties that have it defined,
@@ -125,20 +125,20 @@ SetOperator sets Operator field to given value.
 
 ### GetProgram
 
-`func (o *UpdateLoyaltyPointsExpiryBlock) GetProgram() UpdateLoyaltyPointsExpiryBlockProgram`
+`func (o *UpdateLoyaltyPointsExpiryBlock) GetProgram() LoyaltyProgramBlockReference`
 
 GetProgram returns the Program field if non-nil, zero value otherwise.
 
 ### GetProgramOk
 
-`func (o *UpdateLoyaltyPointsExpiryBlock) GetProgramOk() (*UpdateLoyaltyPointsExpiryBlockProgram, bool)`
+`func (o *UpdateLoyaltyPointsExpiryBlock) GetProgramOk() (*LoyaltyProgramBlockReference, bool)`
 
 GetProgramOk returns a tuple with the Program field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetProgram
 
-`func (o *UpdateLoyaltyPointsExpiryBlock) SetProgram(v UpdateLoyaltyPointsExpiryBlockProgram)`
+`func (o *UpdateLoyaltyPointsExpiryBlock) SetProgram(v LoyaltyProgramBlockReference)`
 
 SetProgram sets Program field to given value.
 

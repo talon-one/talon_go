@@ -47,6 +47,16 @@ type RuleFailureReason struct {
 	EvaluationGroupID *int64 `json:"evaluationGroupID,omitempty"`
 	// The evaluation mode of the evaluation group. For more information, see [Managing campaign evaluation](https://docs.talon.one/docs/product/applications/managing-campaign-evaluation).
 	EvaluationGroupMode *string `json:"evaluationGroupMode,omitempty"`
+	// The limitable action of the budget limit that was reached.
+	BudgetAction *string `json:"budgetAction,omitempty"`
+	// The configured budget limit that was reached.
+	BudgetLimit *float32 `json:"budgetLimit,omitempty"`
+	// The value of the budget counter at the time the limit was reached.
+	BudgetCounter *float32 `json:"budgetCounter,omitempty"`
+	// The value that the budget counter was about to be increased by when the budget limit was reached. Adding this value to `budgetCounter` will exceed `budgetLimit`.
+	BudgetDelta *float32 `json:"budgetDelta,omitempty"`
+	// The entities that the reached budget limit applies to.
+	BudgetEntities *[]string `json:"budgetEntities,omitempty"`
 }
 
 // NewRuleFailureReason instantiates a new RuleFailureReason object
@@ -543,6 +553,166 @@ func (o *RuleFailureReason) SetEvaluationGroupMode(v string) {
 	o.EvaluationGroupMode = &v
 }
 
+// GetBudgetAction returns the BudgetAction field value if set, zero value otherwise.
+func (o *RuleFailureReason) GetBudgetAction() string {
+	if o == nil || o.BudgetAction == nil {
+		var ret string
+		return ret
+	}
+	return *o.BudgetAction
+}
+
+// GetBudgetActionOk returns a tuple with the BudgetAction field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RuleFailureReason) GetBudgetActionOk() (*string, bool) {
+	if o == nil || o.BudgetAction == nil {
+		return nil, false
+	}
+	return o.BudgetAction, true
+}
+
+// HasBudgetAction returns a boolean if a field has been set.
+func (o *RuleFailureReason) HasBudgetAction() bool {
+	if o != nil && o.BudgetAction != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetBudgetAction gets a reference to the given string and assigns it to the BudgetAction field.
+func (o *RuleFailureReason) SetBudgetAction(v string) {
+	o.BudgetAction = &v
+}
+
+// GetBudgetLimit returns the BudgetLimit field value if set, zero value otherwise.
+func (o *RuleFailureReason) GetBudgetLimit() float32 {
+	if o == nil || o.BudgetLimit == nil {
+		var ret float32
+		return ret
+	}
+	return *o.BudgetLimit
+}
+
+// GetBudgetLimitOk returns a tuple with the BudgetLimit field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RuleFailureReason) GetBudgetLimitOk() (*float32, bool) {
+	if o == nil || o.BudgetLimit == nil {
+		return nil, false
+	}
+	return o.BudgetLimit, true
+}
+
+// HasBudgetLimit returns a boolean if a field has been set.
+func (o *RuleFailureReason) HasBudgetLimit() bool {
+	if o != nil && o.BudgetLimit != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetBudgetLimit gets a reference to the given float32 and assigns it to the BudgetLimit field.
+func (o *RuleFailureReason) SetBudgetLimit(v float32) {
+	o.BudgetLimit = &v
+}
+
+// GetBudgetCounter returns the BudgetCounter field value if set, zero value otherwise.
+func (o *RuleFailureReason) GetBudgetCounter() float32 {
+	if o == nil || o.BudgetCounter == nil {
+		var ret float32
+		return ret
+	}
+	return *o.BudgetCounter
+}
+
+// GetBudgetCounterOk returns a tuple with the BudgetCounter field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RuleFailureReason) GetBudgetCounterOk() (*float32, bool) {
+	if o == nil || o.BudgetCounter == nil {
+		return nil, false
+	}
+	return o.BudgetCounter, true
+}
+
+// HasBudgetCounter returns a boolean if a field has been set.
+func (o *RuleFailureReason) HasBudgetCounter() bool {
+	if o != nil && o.BudgetCounter != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetBudgetCounter gets a reference to the given float32 and assigns it to the BudgetCounter field.
+func (o *RuleFailureReason) SetBudgetCounter(v float32) {
+	o.BudgetCounter = &v
+}
+
+// GetBudgetDelta returns the BudgetDelta field value if set, zero value otherwise.
+func (o *RuleFailureReason) GetBudgetDelta() float32 {
+	if o == nil || o.BudgetDelta == nil {
+		var ret float32
+		return ret
+	}
+	return *o.BudgetDelta
+}
+
+// GetBudgetDeltaOk returns a tuple with the BudgetDelta field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RuleFailureReason) GetBudgetDeltaOk() (*float32, bool) {
+	if o == nil || o.BudgetDelta == nil {
+		return nil, false
+	}
+	return o.BudgetDelta, true
+}
+
+// HasBudgetDelta returns a boolean if a field has been set.
+func (o *RuleFailureReason) HasBudgetDelta() bool {
+	if o != nil && o.BudgetDelta != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetBudgetDelta gets a reference to the given float32 and assigns it to the BudgetDelta field.
+func (o *RuleFailureReason) SetBudgetDelta(v float32) {
+	o.BudgetDelta = &v
+}
+
+// GetBudgetEntities returns the BudgetEntities field value if set, zero value otherwise.
+func (o *RuleFailureReason) GetBudgetEntities() []string {
+	if o == nil || o.BudgetEntities == nil {
+		var ret []string
+		return ret
+	}
+	return *o.BudgetEntities
+}
+
+// GetBudgetEntitiesOk returns a tuple with the BudgetEntities field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RuleFailureReason) GetBudgetEntitiesOk() (*[]string, bool) {
+	if o == nil || o.BudgetEntities == nil {
+		return nil, false
+	}
+	return o.BudgetEntities, true
+}
+
+// HasBudgetEntities returns a boolean if a field has been set.
+func (o *RuleFailureReason) HasBudgetEntities() bool {
+	if o != nil && o.BudgetEntities != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetBudgetEntities gets a reference to the given []string and assigns it to the BudgetEntities field.
+func (o *RuleFailureReason) SetBudgetEntities(v []string) {
+	o.BudgetEntities = &v
+}
+
 func (o RuleFailureReason) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
@@ -592,6 +762,21 @@ func (o RuleFailureReason) MarshalJSON() ([]byte, error) {
 	}
 	if o.EvaluationGroupMode != nil {
 		toSerialize["evaluationGroupMode"] = o.EvaluationGroupMode
+	}
+	if o.BudgetAction != nil {
+		toSerialize["budgetAction"] = o.BudgetAction
+	}
+	if o.BudgetLimit != nil {
+		toSerialize["budgetLimit"] = o.BudgetLimit
+	}
+	if o.BudgetCounter != nil {
+		toSerialize["budgetCounter"] = o.BudgetCounter
+	}
+	if o.BudgetDelta != nil {
+		toSerialize["budgetDelta"] = o.BudgetDelta
+	}
+	if o.BudgetEntities != nil {
+		toSerialize["budgetEntities"] = o.BudgetEntities
 	}
 	return json.Marshal(toSerialize)
 }

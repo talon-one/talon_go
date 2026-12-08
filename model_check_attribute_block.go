@@ -23,25 +23,25 @@ type CheckAttributeBlock struct {
 	Tags *[]string `json:"tags,omitempty"`
 	// The comparison operator applied to the attribute.
 	Operator string `json:"operator"`
-	// The attribute path identifier (e.g. \"$Session.Total\").
+	// The attribute path identifier (e.g. \"$Session.Total\"), or a `MaskedTime` object for a day-of-week check.
 	Attribute map[string]interface{} `json:"attribute"`
-	// The comparison value for scalar operators.
+	// The comparison value for scalar operators. To compare only some parts of a time, use a `MaskedTime` object with `equals` or `not(equals)`, or a list of them with `oneOf` or `not(oneOf)`. With `equals` or `not(equals)`, an RFC3339 timestamp matches on the date only.
 	Value *map[string]interface{} `json:"value,omitempty"`
 	// The minimum value allowed for the `between` operator.
 	Min *map[string]interface{} `json:"min,omitempty"`
 	// The maximum value allowed for the `between` operator.
 	Max *map[string]interface{} `json:"max,omitempty"`
-	// The start value for the `within` operator.
+	// The start of the range for `within` and `not(within)`. A time (RFC3339 timestamp, attribute reference, or relative or rounded time object) or a `MaskedTime` object. The values for `start` and `end` must both be times, or both be `MaskedTime` objects with the same `components`, either `[\"month\", \"day\"]` or `[\"hour\", \"minute\"]`. With `[\"hour\", \"minute\"]`, `time` must be an RFC3339 timestamp.
 	Start *map[string]interface{} `json:"start,omitempty"`
-	// The end value for the `within` operator.
+	// The end of the range for `within` and `not(within)`. A time (RFC3339 timestamp, attribute reference, or relative or rounded time object) or a `MaskedTime` object. The values for `start` and `end` must both be times, or both be `MaskedTime` objects with the same `components`, either `[\"month\", \"day\"]` or `[\"hour\", \"minute\"]`. With `[\"hour\", \"minute\"]`, `time` must be an RFC3339 timestamp.
 	End *map[string]interface{} `json:"end,omitempty"`
-	// When `true`, the `start` value is included in the range for the `within` operator.
+	// Whether the range for `within` and `not(within)` includes `start`. Must be `true` for `MaskedTime` bounds and `false` otherwise. Defaults to the required value.
 	StartInclusive *bool `json:"startInclusive,omitempty"`
-	// When `true`, the `end` value is included in the range for the `within` operator.
+	// Whether the range for `within` and `not(within)` includes `end`. Must be `true` for `MaskedTime` bounds and `false` otherwise. Defaults to the required value.
 	EndInclusive *bool `json:"endInclusive,omitempty"`
-	// Indicates whether the `within` operator ignores time zones and compares the wall-clock time only. When `false`, time zones are taken into account.
+	// Whether to compare times without converting them to the time zone of the Application. Applies to `equals` and `not(equals)` with a `MaskedTime` object (default `false`) or an RFC3339 timestamp (default `true`). `oneOf` and `not(oneOf)` with a list of `MaskedTime` objects ignore this property and do not convert time zones. Must be `false` or omitted for `within` and `not(within)`.
 	TimezoneInsensitive *bool `json:"timezoneInsensitive,omitempty"`
-	// The set of values to match against for list operators. For location operators (`in`, `not(in)`), an array of objects with a `geometry` (see `GeoJSONGeometry`) and an optional `name`, or a string reference to a list attribute.
+	// The set of values to match against for list operators. For location operators (`in`, `not(in)`), an array of objects with a `geometry` (see `GeoJSONGeometry`) and an optional `name`, or a string reference to a list attribute. For `oneOf` and `not(oneOf)`, a list of `MaskedTime` objects with the same components.
 	Values *map[string]interface{} `json:"values,omitempty"`
 	// The count threshold for `containsAtLeast` and `containsExactly` operators.
 	Count *map[string]interface{} `json:"count,omitempty"`

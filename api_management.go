@@ -1755,6 +1755,8 @@ func (r apiCreateCampaignRequest) Body(body NewCampaign) apiCreateCampaignReques
 CreateCampaign Create campaign
 Create a campaign. A campaign is part of an Application and contains a set of rules.
 
+You can use this endpoint along with [structured rulesets](https://docs.talon.one/management-api#tag/Campaigns/operation/createRulesetV2) to set up a campaign programmatically. See our [tutorial](https://docs.talon.one/docs/dev/tutorials/create-campaign-structured-ruleset).
+
   - @param ctx _context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
   - @param applicationId The ID of the Application. It is displayed in your Talon.One deployment URL.
 
@@ -2391,6 +2393,7 @@ type apiCreateCouponsRequest struct {
 	campaignId    int64
 	body          *NewCoupons
 	silent        *string
+	full          *string
 }
 
 func (r apiCreateCouponsRequest) Body(body NewCoupons) apiCreateCouponsRequest {
@@ -2400,6 +2403,11 @@ func (r apiCreateCouponsRequest) Body(body NewCoupons) apiCreateCouponsRequest {
 
 func (r apiCreateCouponsRequest) Silent(silent string) apiCreateCouponsRequest {
 	r.silent = &silent
+	return r
+}
+
+func (r apiCreateCouponsRequest) Full(full string) apiCreateCouponsRequest {
+	r.full = &full
 	return r
 }
 
@@ -2455,6 +2463,9 @@ func (r apiCreateCouponsRequest) Execute() (InlineResponse20013, *_nethttp.Respo
 
 	if r.silent != nil {
 		localVarQueryParams.Add("silent", parameterToString(*r.silent, ""))
+	}
+	if r.full != nil {
+		localVarQueryParams.Add("full", parameterToString(*r.full, ""))
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{"application/json"}
@@ -2537,6 +2548,15 @@ func (r apiCreateCouponsRequest) Execute() (InlineResponse20013, *_nethttp.Respo
 		newErr := GenericOpenAPIError{
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ErrorResponseWithStatus
+			err = r.apiService.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -3531,9 +3551,10 @@ func (r apiCreateRulesetV2Request) Body(body RulesetV2) apiCreateRulesetV2Reques
 
 /*
 CreateRulesetV2 Create ruleset (V2)
-Create a ruleset from promotion and strikethrough rules in the V2 JSON block format. A ruleset is a revision of all the rules of a campaign.
-
+Create a ruleset from promotion and strikethrough rules in a structured JSON block format. A ruleset is a revision of all the rules of a campaign.
 Only the first block of a rule can be a condition. Every other block must be an effect.
+
+You can use this endpoint to set up a campaign programmatically. See our [tutorial](https://docs.talon.one/docs/dev/tutorials/create-campaign-structured-ruleset).
   - @param ctx _context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
   - @param applicationId The ID of the Application. It is displayed in your Talon.One deployment URL.
   - @param campaignId The ID of the campaign. It is displayed in your Talon.One deployment URL.
@@ -6673,7 +6694,11 @@ func (r apiExcludePriceHistoryRequest) Body(body ExcludePriceObservationsRequest
 
 /*
 ExcludePriceHistory Exclude price records from price history
-Select a batch of historical price IDs to exclude from [best prior price calculation](https://docs.talon.one/integration-api#tag/Catalogs/operation/bestPriorPrice). All IDs in the batch must be valid `id` values obtained from the [Get summary of price history](https://docs.talon.one/management-api#tag/Catalogs/operation/priceHistory.responses.200.history) endpoint, must belong to the specified Application, must not already be excluded from best prior price calculation, and must not be associated with a scheduled strikethrough pricing notification.
+Select a batch of price records (historical price data) to exclude from [best prior price calculation](https://docs.talon.one/integration-api#tag/Catalogs/operation/bestPriorPrice).
+
+All IDs in the batch must be valid `id` values obtained from the [Get summary of price history](https://docs.talon.one/management-api#tag/Catalogs/operation/priceHistory.responses.200.history) endpoint, must belong to the specified Application, must not already be excluded from best prior price calculation, and must not be associated with a scheduled strikethrough pricing notification.
+
+For more information, see [Best prior price](https://docs.talon.one/docs/dev/integration-guides/best-prior-price).
 
   - @param ctx _context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
   - @param applicationId The ID of the Application. It is displayed in your Talon.One deployment URL.
@@ -8929,7 +8954,13 @@ Download a CSV file containing the customer sessions that match the request.
 
   - `store_integration_id`: The integration ID of the store.
 
+  - `loyaltycards`: The identifier of the loyalty card used in the session. A session can have only one loyalty card.
+
+  - `updatecount`: The number of times the session was updated. When the session is created, this value is initialized to `1`.
+
   - `coupons`: Coupon codes in the session.
+
+  - `rewards`: The integration IDs of the unlocked rewards that can be used in the session.
 
   - @param ctx _context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 
@@ -10066,13 +10097,14 @@ func (r apiExportLoyaltyCardBalancesRequest) Execute() (string, *_nethttp.Respon
 }
 
 type apiExportLoyaltyCardLedgerRequest struct {
-	ctx              _context.Context
-	apiService       *ManagementApiService
-	loyaltyProgramId int64
-	loyaltyCardId    string
-	rangeStart       *time.Time
-	rangeEnd         *time.Time
-	dateFormat       *string
+	ctx               _context.Context
+	apiService        *ManagementApiService
+	loyaltyProgramId  int64
+	loyaltyCardId     string
+	rangeStart        *time.Time
+	rangeEnd          *time.Time
+	dateFormat        *string
+	includeReferences *bool
 }
 
 func (r apiExportLoyaltyCardLedgerRequest) RangeStart(rangeStart time.Time) apiExportLoyaltyCardLedgerRequest {
@@ -10090,6 +10122,11 @@ func (r apiExportLoyaltyCardLedgerRequest) DateFormat(dateFormat string) apiExpo
 	return r
 }
 
+func (r apiExportLoyaltyCardLedgerRequest) IncludeReferences(includeReferences bool) apiExportLoyaltyCardLedgerRequest {
+	r.includeReferences = &includeReferences
+	return r
+}
+
 /*
 ExportLoyaltyCardLedger Export card's ledger log
 Download a CSV file containing a loyalty card ledger log of the loyalty
@@ -10097,8 +10134,7 @@ program.
 
 > [!tip] If the exported CSV file is too large to view, you can
 > [split it into multiple files](https://www.google.com/search?q=split+CSV+into+multiple+files).
-
-The generated file can contain the following columns:
+The file contains the following columns:
 
 - `cardidentifier`: The identifier of the loyalty card.
 - `applicationid`: The ID of the Application.
@@ -10120,6 +10156,7 @@ The generated file can contain the following columns:
 - `transactionUUID`: Unique identifier of the transaction in the UUID format.
 - `validityDuration`: The duration for which the points remain active, relative to the activation date.
 - `remainingAmount`: The current unused amount of points, when applicable to `addition` transactions.
+- `referencetransactionuuids`: The UUIDs of the addition transactions from which points were deducted by the subtraction, separated by semicolons. Included only when `includeReferences` is `true`.
 
   - @param ctx _context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
   - @param loyaltyProgramId Identifier of the card-based loyalty program containing the loyalty card. You can get the ID with the [List loyalty programs](https://docs.talon.one/management-api#tag/Loyalty/operation/getLoyaltyPrograms) endpoint.
@@ -10183,6 +10220,9 @@ func (r apiExportLoyaltyCardLedgerRequest) Execute() (string, *_nethttp.Response
 	localVarQueryParams.Add("rangeEnd", parameterToString(*r.rangeEnd, ""))
 	if r.dateFormat != nil {
 		localVarQueryParams.Add("dateFormat", parameterToString(*r.dateFormat, ""))
+	}
+	if r.includeReferences != nil {
+		localVarQueryParams.Add("includeReferences", parameterToString(*r.includeReferences, ""))
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -10688,13 +10728,14 @@ func (r apiExportLoyaltyJoinDatesRequest) Execute() (string, *_nethttp.Response,
 }
 
 type apiExportLoyaltyLedgerRequest struct {
-	ctx              _context.Context
-	apiService       *ManagementApiService
-	rangeStart       *time.Time
-	rangeEnd         *time.Time
-	loyaltyProgramId string
-	integrationId    string
-	dateFormat       *string
+	ctx               _context.Context
+	apiService        *ManagementApiService
+	rangeStart        *time.Time
+	rangeEnd          *time.Time
+	loyaltyProgramId  string
+	integrationId     string
+	dateFormat        *string
+	includeReferences *bool
 }
 
 func (r apiExportLoyaltyLedgerRequest) RangeStart(rangeStart time.Time) apiExportLoyaltyLedgerRequest {
@@ -10712,6 +10753,11 @@ func (r apiExportLoyaltyLedgerRequest) DateFormat(dateFormat string) apiExportLo
 	return r
 }
 
+func (r apiExportLoyaltyLedgerRequest) IncludeReferences(includeReferences bool) apiExportLoyaltyLedgerRequest {
+	r.includeReferences = &includeReferences
+	return r
+}
+
 /*
 ExportLoyaltyLedger Export customer's transaction logs
 Download a CSV file containing a customer's transaction logs in the loyalty
@@ -10720,7 +10766,7 @@ program.
 > [!tip] If the exported CSV file is too large to view, you can
 > [split it into multiple files](https://www.google.com/search?q=split+CSV+into+multiple+files).
 
-The generated file can contain the following columns:
+The file contains the following columns:
 
 - `customerprofileid`: The ID of the profile.
 - `customersessionid`: The ID of the customer session.
@@ -10741,6 +10787,7 @@ The generated file can contain the following columns:
 - `transactionUUID`: Unique identifier of the transaction in the UUID format.
 - `validityDuration`: The duration for which the points remain active, relative to the activation date.
 - `remainingAmount`: The current unused amount of points, when applicable to `addition` transactions.
+- `referencetransactionuuids`: The UUIDs of the addition transactions from which points were deducted by the subtraction, separated by semicolons. Included only when `includeReferences` is `true`.
 
   - @param ctx _context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
   - @param loyaltyProgramId The identifier for the loyalty program.
@@ -10797,6 +10844,9 @@ func (r apiExportLoyaltyLedgerRequest) Execute() (string, *_nethttp.Response, er
 	localVarQueryParams.Add("rangeEnd", parameterToString(*r.rangeEnd, ""))
 	if r.dateFormat != nil {
 		localVarQueryParams.Add("dateFormat", parameterToString(*r.dateFormat, ""))
+	}
+	if r.includeReferences != nil {
+		localVarQueryParams.Add("includeReferences", parameterToString(*r.includeReferences, ""))
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -29867,7 +29917,11 @@ func (r apiPriceHistoryRequest) Body(body PriceHistoryRequest) apiPriceHistoryRe
 
 /*
 PriceHistory Get summary of price history
-Fetch the historical price data for a given SKU within a defined timeframe.
+Fetch the price records (historical price data) for a given SKU within a defined timeframe.
+
+You can use this endpoint for auditing purposes and for ensuring that evaluation produced correct price records.
+
+For more information, see [Best prior price](https://docs.talon.one/docs/dev/integration-guides/best-prior-price).
 
   - @param ctx _context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
   - @param applicationId The ID of the Application. It is displayed in your Talon.One deployment URL.

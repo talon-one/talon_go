@@ -13,19 +13,19 @@ import (
 	"encoding/json"
 )
 
-// OutboundLogs Paginated list of outbound logs.
+// OutboundLogs struct for OutboundLogs
 type OutboundLogs struct {
 	// Cursor for the next page of results. Omitted when there are no more results.
 	NextCursor *string `json:"nextCursor,omitempty"`
-	// List of outbound logs.
-	Data []OutboundLog `json:"data"`
+	// List of outbound log entries. The `type` field determines the kind of entry. When an error ends the response, an `OutboundLogStreamErrorEntry` is the last item and the response is incomplete.
+	Data []map[string]interface{} `json:"data"`
 }
 
 // NewOutboundLogs instantiates a new OutboundLogs object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func BuildOutboundLogs(data []OutboundLog) *OutboundLogs {
+func BuildOutboundLogs(data []map[string]interface{}) *OutboundLogs {
 	this := OutboundLogs{}
 	this.Data = data
 	return &this
@@ -72,9 +72,9 @@ func (o *OutboundLogs) SetNextCursor(v string) {
 }
 
 // GetData returns the Data field value
-func (o *OutboundLogs) GetData() []OutboundLog {
+func (o *OutboundLogs) GetData() []map[string]interface{} {
 	if o == nil {
-		var ret []OutboundLog
+		var ret []map[string]interface{}
 		return ret
 	}
 
@@ -83,7 +83,7 @@ func (o *OutboundLogs) GetData() []OutboundLog {
 
 // GetDataOk returns a tuple with the Data field value
 // and a boolean to check if the value has been set.
-func (o *OutboundLogs) GetDataOk() (*[]OutboundLog, bool) {
+func (o *OutboundLogs) GetDataOk() (*[]map[string]interface{}, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -91,7 +91,7 @@ func (o *OutboundLogs) GetDataOk() (*[]OutboundLog, bool) {
 }
 
 // SetData sets field value
-func (o *OutboundLogs) SetData(v []OutboundLog) {
+func (o *OutboundLogs) SetData(v []map[string]interface{}) {
 	o.Data = v
 }
 

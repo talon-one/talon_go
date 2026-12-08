@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **EvaluableCampaignIds** | Pointer to **[]int64** | When using the &#x60;dry&#x60; query parameter, use this property to list the campaign to be evaluated by the Rule Engine.  These campaigns will be evaluated, even if they are disabled, allowing you to test specific campaigns before activating them.  | [optional] 
 **ResponseContent** | Pointer to **[]string** | Extends the response with the chosen data entities. Use this property to get as much data back as needed from one request instead of sending extra requests to other endpoints.  | [optional] 
 **AudiencesChanges** | Pointer to [**ProfileAudiencesChanges**](ProfileAudiencesChanges.md) |  | [optional] 
+**LoyaltyCards** | Pointer to **[]string** | The identifier of the loyalty card linked to this customer profile. You  can provide only one loyalty card.  **Note**: This property is allowed only when the &#x60;runRuleEngine&#x60; query  parameter is &#x60;true&#x60;. Otherwise, the request fails with a &#x60;400&#x60; error.  | [optional] 
 **RewardIntegrationIds** | Pointer to **[]string** | The integration IDs of the unlocked rewards that can be used in this request.  | [optional] 
 
 ## Methods
@@ -128,6 +129,31 @@ SetAudiencesChanges sets AudiencesChanges field to given value.
 `func (o *CustomerProfileIntegrationRequestV2) HasAudiencesChanges() bool`
 
 HasAudiencesChanges returns a boolean if a field has been set.
+
+### GetLoyaltyCards
+
+`func (o *CustomerProfileIntegrationRequestV2) GetLoyaltyCards() []string`
+
+GetLoyaltyCards returns the LoyaltyCards field if non-nil, zero value otherwise.
+
+### GetLoyaltyCardsOk
+
+`func (o *CustomerProfileIntegrationRequestV2) GetLoyaltyCardsOk() (*[]string, bool)`
+
+GetLoyaltyCardsOk returns a tuple with the LoyaltyCards field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLoyaltyCards
+
+`func (o *CustomerProfileIntegrationRequestV2) SetLoyaltyCards(v []string)`
+
+SetLoyaltyCards sets LoyaltyCards field to given value.
+
+### HasLoyaltyCards
+
+`func (o *CustomerProfileIntegrationRequestV2) HasLoyaltyCards() bool`
+
+HasLoyaltyCards returns a boolean if a field has been set.
 
 ### GetRewardIntegrationIds
 

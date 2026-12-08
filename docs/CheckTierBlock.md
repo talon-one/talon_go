@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **Operator** | Pointer to **string** | An indicator of how the block compares its elements. | 
 **Subledger** | Pointer to **string** | The name of the subledger to check a customer&#39;s tier in. Can be empty if this block checks the loyalty program&#39;s main ledger instead of a subledger. A subledger can only be used when the loyalty program that the tier is in has subledgers enabled. To specify the main ledger, provide an empty string (\&quot;\&quot;). | 
 **Tier** | Pointer to [**TierBlockReference**](TierBlockReference.md) |  | 
+**Program** | Pointer to [**LoyaltyProgramBlockReference**](LoyaltyProgramBlockReference.md) |  | [optional] 
 **OnFailure** | Pointer to **[]map[string]interface{}** | Promotion blocks evaluated when this block fails or returns false. | [optional] 
 
 ## Methods
@@ -160,6 +161,31 @@ and a boolean to check if the value has been set.
 
 SetTier sets Tier field to given value.
 
+
+### GetProgram
+
+`func (o *CheckTierBlock) GetProgram() LoyaltyProgramBlockReference`
+
+GetProgram returns the Program field if non-nil, zero value otherwise.
+
+### GetProgramOk
+
+`func (o *CheckTierBlock) GetProgramOk() (*LoyaltyProgramBlockReference, bool)`
+
+GetProgramOk returns a tuple with the Program field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetProgram
+
+`func (o *CheckTierBlock) SetProgram(v LoyaltyProgramBlockReference)`
+
+SetProgram sets Program field to given value.
+
+### HasProgram
+
+`func (o *CheckTierBlock) HasProgram() bool`
+
+HasProgram returns a boolean if a field has been set.
 
 ### GetOnFailure
 

@@ -22,8 +22,8 @@ type CheckLoyaltyBalanceBlock struct {
 	// Semantic labels attached to this block.
 	Tags *[]string `json:"tags,omitempty"`
 	// An indicator of how the block compares the balance to the value.
-	Operator string                          `json:"operator"`
-	Program  CheckLoyaltyBalanceBlockProgram `json:"program"`
+	Operator string                       `json:"operator"`
+	Program  LoyaltyProgramBlockReference `json:"program"`
 	// The name of the subledger to check the balance of. Can be empty if this block checks the loyalty program's main ledger balance instead of a subledger. A subledger can only be used when the loyalty program has subledgers enabled.
 	Subledger string `json:"subledger"`
 	// The type of balance to check:  - `current` is the sum of currently active points  - `pending` is the sum of pending points.  - `negative` is the sum of negative points. It cannot be used with a subledger.  - `tentativeCurrent` is the tentative points balance within the current open customer session.
@@ -38,7 +38,7 @@ type CheckLoyaltyBalanceBlock struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func BuildCheckLoyaltyBalanceBlock(type_ string, operator string, program CheckLoyaltyBalanceBlockProgram, subledger string, balance string, value float32) *CheckLoyaltyBalanceBlock {
+func BuildCheckLoyaltyBalanceBlock(type_ string, operator string, program LoyaltyProgramBlockReference, subledger string, balance string, value float32) *CheckLoyaltyBalanceBlock {
 	this := CheckLoyaltyBalanceBlock{}
 	this.Type = type_
 	this.Operator = operator
@@ -170,9 +170,9 @@ func (o *CheckLoyaltyBalanceBlock) SetOperator(v string) {
 }
 
 // GetProgram returns the Program field value
-func (o *CheckLoyaltyBalanceBlock) GetProgram() CheckLoyaltyBalanceBlockProgram {
+func (o *CheckLoyaltyBalanceBlock) GetProgram() LoyaltyProgramBlockReference {
 	if o == nil {
-		var ret CheckLoyaltyBalanceBlockProgram
+		var ret LoyaltyProgramBlockReference
 		return ret
 	}
 
@@ -181,7 +181,7 @@ func (o *CheckLoyaltyBalanceBlock) GetProgram() CheckLoyaltyBalanceBlockProgram 
 
 // GetProgramOk returns a tuple with the Program field value
 // and a boolean to check if the value has been set.
-func (o *CheckLoyaltyBalanceBlock) GetProgramOk() (*CheckLoyaltyBalanceBlockProgram, bool) {
+func (o *CheckLoyaltyBalanceBlock) GetProgramOk() (*LoyaltyProgramBlockReference, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -189,7 +189,7 @@ func (o *CheckLoyaltyBalanceBlock) GetProgramOk() (*CheckLoyaltyBalanceBlockProg
 }
 
 // SetProgram sets field value
-func (o *CheckLoyaltyBalanceBlock) SetProgram(v CheckLoyaltyBalanceBlockProgram) {
+func (o *CheckLoyaltyBalanceBlock) SetProgram(v LoyaltyProgramBlockReference) {
 	o.Program = v
 }
 

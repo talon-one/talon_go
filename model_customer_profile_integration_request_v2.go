@@ -13,7 +13,7 @@ import (
 	"encoding/json"
 )
 
-// CustomerProfileIntegrationRequestV2 The body of a V2 integration API request (customer profile update). Next to the customer profile details, this contains an optional listing of extra properties that should be returned in the response.
+// CustomerProfileIntegrationRequestV2 The body of a V2 integration API request.
 type CustomerProfileIntegrationRequestV2 struct {
 	// Arbitrary properties associated with this item.
 	Attributes *map[string]interface{} `json:"attributes,omitempty"`
@@ -22,6 +22,8 @@ type CustomerProfileIntegrationRequestV2 struct {
 	// Extends the response with the chosen data entities. Use this property to get as much data back as needed from one request instead of sending extra requests to other endpoints.
 	ResponseContent  *[]string                `json:"responseContent,omitempty"`
 	AudiencesChanges *ProfileAudiencesChanges `json:"audiencesChanges,omitempty"`
+	// The identifier of the loyalty card linked to this customer profile. You  can provide only one loyalty card.  **Note**: This property is allowed only when the `runRuleEngine` query  parameter is `true`. Otherwise, the request fails with a `400` error.
+	LoyaltyCards *[]string `json:"loyaltyCards,omitempty"`
 	// The integration IDs of the unlocked rewards that can be used in this request.
 	RewardIntegrationIds *[]string `json:"rewardIntegrationIds,omitempty"`
 }
@@ -171,6 +173,38 @@ func (o *CustomerProfileIntegrationRequestV2) SetAudiencesChanges(v ProfileAudie
 	o.AudiencesChanges = &v
 }
 
+// GetLoyaltyCards returns the LoyaltyCards field value if set, zero value otherwise.
+func (o *CustomerProfileIntegrationRequestV2) GetLoyaltyCards() []string {
+	if o == nil || o.LoyaltyCards == nil {
+		var ret []string
+		return ret
+	}
+	return *o.LoyaltyCards
+}
+
+// GetLoyaltyCardsOk returns a tuple with the LoyaltyCards field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CustomerProfileIntegrationRequestV2) GetLoyaltyCardsOk() (*[]string, bool) {
+	if o == nil || o.LoyaltyCards == nil {
+		return nil, false
+	}
+	return o.LoyaltyCards, true
+}
+
+// HasLoyaltyCards returns a boolean if a field has been set.
+func (o *CustomerProfileIntegrationRequestV2) HasLoyaltyCards() bool {
+	if o != nil && o.LoyaltyCards != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetLoyaltyCards gets a reference to the given []string and assigns it to the LoyaltyCards field.
+func (o *CustomerProfileIntegrationRequestV2) SetLoyaltyCards(v []string) {
+	o.LoyaltyCards = &v
+}
+
 // GetRewardIntegrationIds returns the RewardIntegrationIds field value if set, zero value otherwise.
 func (o *CustomerProfileIntegrationRequestV2) GetRewardIntegrationIds() []string {
 	if o == nil || o.RewardIntegrationIds == nil {
@@ -216,6 +250,9 @@ func (o CustomerProfileIntegrationRequestV2) MarshalJSON() ([]byte, error) {
 	}
 	if o.AudiencesChanges != nil {
 		toSerialize["audiencesChanges"] = o.AudiencesChanges
+	}
+	if o.LoyaltyCards != nil {
+		toSerialize["loyaltyCards"] = o.LoyaltyCards
 	}
 	if o.RewardIntegrationIds != nil {
 		toSerialize["rewardIntegrationIds"] = o.RewardIntegrationIds

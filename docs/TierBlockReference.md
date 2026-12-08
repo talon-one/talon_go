@@ -6,8 +6,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | Pointer to **int64** | The ID of the tier. | 
 **Name** | Pointer to **string** | The display name of the tier. | 
-**MinPoints** | Pointer to **float32** | The minimum amount of points required to enter the tier. | 
-**UpperLimit** | Pointer to **float32** |  | [optional] 
+**MinPoints** | Pointer to **float32** | The minimum amount of points required to enter the tier. | [readonly] 
+**UpperLimit** | Pointer to **float32** |  | [optional] [readonly] 
 
 ## Methods
 

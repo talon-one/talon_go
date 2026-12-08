@@ -17,7 +17,7 @@ import (
 type ScalarCheckAttributeBlock struct {
 	// The comparison operator applied to the attribute.
 	Operator *string `json:"operator,omitempty"`
-	// The comparison value for this operator.
+	// The comparison value for this operator. To compare only some parts of a time, use a `MaskedTime` object with `equals` or `not(equals)`, or a list of them with `oneOf` or `not(oneOf)`. With `equals` or `not(equals)`, an RFC3339 timestamp matches on the date only.
 	Value map[string]interface{} `json:"value"`
 }
 

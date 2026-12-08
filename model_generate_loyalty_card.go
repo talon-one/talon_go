@@ -21,6 +21,8 @@ type GenerateLoyaltyCard struct {
 	CustomerProfileIds *[]string `json:"customerProfileIds,omitempty"`
 	// The identifier of the loyalty card, which must match the regular expression `^[A-Za-z0-9._%+@-]+$`.
 	CardIdentifier *string `json:"cardIdentifier,omitempty"`
+	// Set values for the [custom attributes](https://docs.talon.one/docs/dev/concepts/attributes#custom-attributes) of a loyalty card. These attributes must be created in the Campaign Manager before their values can be updated through this endpoint.
+	Attributes *map[string]interface{} `json:"attributes,omitempty"`
 }
 
 // NewGenerateLoyaltyCard instantiates a new GenerateLoyaltyCard object
@@ -140,6 +142,38 @@ func (o *GenerateLoyaltyCard) SetCardIdentifier(v string) {
 	o.CardIdentifier = &v
 }
 
+// GetAttributes returns the Attributes field value if set, zero value otherwise.
+func (o *GenerateLoyaltyCard) GetAttributes() map[string]interface{} {
+	if o == nil || o.Attributes == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+	return *o.Attributes
+}
+
+// GetAttributesOk returns a tuple with the Attributes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GenerateLoyaltyCard) GetAttributesOk() (*map[string]interface{}, bool) {
+	if o == nil || o.Attributes == nil {
+		return nil, false
+	}
+	return o.Attributes, true
+}
+
+// HasAttributes returns a boolean if a field has been set.
+func (o *GenerateLoyaltyCard) HasAttributes() bool {
+	if o != nil && o.Attributes != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetAttributes gets a reference to the given map[string]interface{} and assigns it to the Attributes field.
+func (o *GenerateLoyaltyCard) SetAttributes(v map[string]interface{}) {
+	o.Attributes = &v
+}
+
 func (o GenerateLoyaltyCard) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if o.Status != nil {
@@ -150,6 +184,9 @@ func (o GenerateLoyaltyCard) MarshalJSON() ([]byte, error) {
 	}
 	if o.CardIdentifier != nil {
 		toSerialize["cardIdentifier"] = o.CardIdentifier
+	}
+	if o.Attributes != nil {
+		toSerialize["attributes"] = o.Attributes
 	}
 	return json.Marshal(toSerialize)
 }

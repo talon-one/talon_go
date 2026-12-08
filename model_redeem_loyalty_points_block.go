@@ -20,8 +20,8 @@ type RedeemLoyaltyPointsBlock struct {
 	// Identifies the block variant and determines which additional properties are present in it.
 	Type string `json:"type"`
 	// Semantic labels attached to this block.
-	Tags    *[]string                       `json:"tags,omitempty"`
-	Program RedeemLoyaltyPointsBlockProgram `json:"program"`
+	Tags    *[]string                    `json:"tags,omitempty"`
+	Program LoyaltyProgramBlockReference `json:"program"`
 	// The name of the subledger to deduct points from. Can be empty if this block deducts from the loyalty program's main ledger instead of a subledger.
 	Subledger string `json:"subledger"`
 	// Number of points to deduct. Either a numeric scalar or a `{{expression}}` string that resolves to a number at evaluation time.
@@ -34,7 +34,7 @@ type RedeemLoyaltyPointsBlock struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func BuildRedeemLoyaltyPointsBlock(type_ string, program RedeemLoyaltyPointsBlockProgram, subledger string, value map[string]interface{}) *RedeemLoyaltyPointsBlock {
+func BuildRedeemLoyaltyPointsBlock(type_ string, program LoyaltyProgramBlockReference, subledger string, value map[string]interface{}) *RedeemLoyaltyPointsBlock {
 	this := RedeemLoyaltyPointsBlock{}
 	this.Type = type_
 	this.Program = program
@@ -140,9 +140,9 @@ func (o *RedeemLoyaltyPointsBlock) SetTags(v []string) {
 }
 
 // GetProgram returns the Program field value
-func (o *RedeemLoyaltyPointsBlock) GetProgram() RedeemLoyaltyPointsBlockProgram {
+func (o *RedeemLoyaltyPointsBlock) GetProgram() LoyaltyProgramBlockReference {
 	if o == nil {
-		var ret RedeemLoyaltyPointsBlockProgram
+		var ret LoyaltyProgramBlockReference
 		return ret
 	}
 
@@ -151,7 +151,7 @@ func (o *RedeemLoyaltyPointsBlock) GetProgram() RedeemLoyaltyPointsBlockProgram 
 
 // GetProgramOk returns a tuple with the Program field value
 // and a boolean to check if the value has been set.
-func (o *RedeemLoyaltyPointsBlock) GetProgramOk() (*RedeemLoyaltyPointsBlockProgram, bool) {
+func (o *RedeemLoyaltyPointsBlock) GetProgramOk() (*LoyaltyProgramBlockReference, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -159,7 +159,7 @@ func (o *RedeemLoyaltyPointsBlock) GetProgramOk() (*RedeemLoyaltyPointsBlockProg
 }
 
 // SetProgram sets field value
-func (o *RedeemLoyaltyPointsBlock) SetProgram(v RedeemLoyaltyPointsBlockProgram) {
+func (o *RedeemLoyaltyPointsBlock) SetProgram(v LoyaltyProgramBlockReference) {
 	o.Program = v
 }
 

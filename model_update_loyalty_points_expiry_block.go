@@ -22,8 +22,8 @@ type UpdateLoyaltyPointsExpiryBlock struct {
 	// Semantic labels attached to this block.
 	Tags *[]string `json:"tags,omitempty"`
 	// `setTo` sets the expiry to an exact date; `laterBy` extends the current expiry by a relative duration.
-	Operator string                                `json:"operator"`
-	Program  UpdateLoyaltyPointsExpiryBlockProgram `json:"program"`
+	Operator string                       `json:"operator"`
+	Program  LoyaltyProgramBlockReference `json:"program"`
 	// The customer profile whose points are affected. `Current` targets the customer in the current session; `Advocate` targets the person who invited their friend via referral program.
 	Recipient string `json:"recipient"`
 	// The name of the subledger whose points' expiry is changed. Can be empty if this block targets the loyalty program's main ledger instead of a subledger.
@@ -38,7 +38,7 @@ type UpdateLoyaltyPointsExpiryBlock struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func BuildUpdateLoyaltyPointsExpiryBlock(type_ string, operator string, program UpdateLoyaltyPointsExpiryBlockProgram, recipient string, subledger string, value map[string]interface{}) *UpdateLoyaltyPointsExpiryBlock {
+func BuildUpdateLoyaltyPointsExpiryBlock(type_ string, operator string, program LoyaltyProgramBlockReference, recipient string, subledger string, value map[string]interface{}) *UpdateLoyaltyPointsExpiryBlock {
 	this := UpdateLoyaltyPointsExpiryBlock{}
 	this.Type = type_
 	this.Operator = operator
@@ -170,9 +170,9 @@ func (o *UpdateLoyaltyPointsExpiryBlock) SetOperator(v string) {
 }
 
 // GetProgram returns the Program field value
-func (o *UpdateLoyaltyPointsExpiryBlock) GetProgram() UpdateLoyaltyPointsExpiryBlockProgram {
+func (o *UpdateLoyaltyPointsExpiryBlock) GetProgram() LoyaltyProgramBlockReference {
 	if o == nil {
-		var ret UpdateLoyaltyPointsExpiryBlockProgram
+		var ret LoyaltyProgramBlockReference
 		return ret
 	}
 
@@ -181,7 +181,7 @@ func (o *UpdateLoyaltyPointsExpiryBlock) GetProgram() UpdateLoyaltyPointsExpiryB
 
 // GetProgramOk returns a tuple with the Program field value
 // and a boolean to check if the value has been set.
-func (o *UpdateLoyaltyPointsExpiryBlock) GetProgramOk() (*UpdateLoyaltyPointsExpiryBlockProgram, bool) {
+func (o *UpdateLoyaltyPointsExpiryBlock) GetProgramOk() (*LoyaltyProgramBlockReference, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -189,7 +189,7 @@ func (o *UpdateLoyaltyPointsExpiryBlock) GetProgramOk() (*UpdateLoyaltyPointsExp
 }
 
 // SetProgram sets field value
-func (o *UpdateLoyaltyPointsExpiryBlock) SetProgram(v UpdateLoyaltyPointsExpiryBlockProgram) {
+func (o *UpdateLoyaltyPointsExpiryBlock) SetProgram(v LoyaltyProgramBlockReference) {
 	o.Program = v
 }
 

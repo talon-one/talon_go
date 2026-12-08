@@ -27,8 +27,12 @@ type AwardDiscountBlock struct {
 	Value map[string]interface{} `json:"value"`
 	// Whether to apply a partial discount when the requested value exceeds the configured budget.
 	Partial bool `json:"partial"`
+	// The scope the discount applies to. Determined by the `target`.   For a `cart` target, the discount applies to the whole session: - `item` applies to the cart items only. - `additionalCost` applies to the additional costs only. - `cart` applies to both cart items and additional costs.  For per-item targets (`allItems`, `selector`, `globalFilter`, and `bundle`), the discount applies to each matched item: - `item` applies to the item's price, excluding its additional costs. - `additionalCost` applies to the item's additional costs only. - `cart` applies to the item's price and its additional costs.   If omitted, the Application's default discount scope is used. Not supported for prorated targets or for the `additionalCost` target.
+	Scope *string `json:"scope,omitempty"`
 	// Identifies the scope a discount applies to. The `type` field selects the concrete target variant.
 	Target map[string]interface{} `json:"target"`
+	// When set to `true`, the applied discount is excluded from the item's [price history](https://docs.talon.one/docs/dev/integration-guides/best-prior-price#price-history).
+	ExcludedFromPriceHistory *bool `json:"excludedFromPriceHistory,omitempty"`
 }
 
 // NewAwardDiscountBlock instantiates a new AwardDiscountBlock object
@@ -213,6 +217,38 @@ func (o *AwardDiscountBlock) SetPartial(v bool) {
 	o.Partial = v
 }
 
+// GetScope returns the Scope field value if set, zero value otherwise.
+func (o *AwardDiscountBlock) GetScope() string {
+	if o == nil || o.Scope == nil {
+		var ret string
+		return ret
+	}
+	return *o.Scope
+}
+
+// GetScopeOk returns a tuple with the Scope field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AwardDiscountBlock) GetScopeOk() (*string, bool) {
+	if o == nil || o.Scope == nil {
+		return nil, false
+	}
+	return o.Scope, true
+}
+
+// HasScope returns a boolean if a field has been set.
+func (o *AwardDiscountBlock) HasScope() bool {
+	if o != nil && o.Scope != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetScope gets a reference to the given string and assigns it to the Scope field.
+func (o *AwardDiscountBlock) SetScope(v string) {
+	o.Scope = &v
+}
+
 // GetTarget returns the Target field value
 func (o *AwardDiscountBlock) GetTarget() map[string]interface{} {
 	if o == nil {
@@ -237,6 +273,38 @@ func (o *AwardDiscountBlock) SetTarget(v map[string]interface{}) {
 	o.Target = v
 }
 
+// GetExcludedFromPriceHistory returns the ExcludedFromPriceHistory field value if set, zero value otherwise.
+func (o *AwardDiscountBlock) GetExcludedFromPriceHistory() bool {
+	if o == nil || o.ExcludedFromPriceHistory == nil {
+		var ret bool
+		return ret
+	}
+	return *o.ExcludedFromPriceHistory
+}
+
+// GetExcludedFromPriceHistoryOk returns a tuple with the ExcludedFromPriceHistory field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AwardDiscountBlock) GetExcludedFromPriceHistoryOk() (*bool, bool) {
+	if o == nil || o.ExcludedFromPriceHistory == nil {
+		return nil, false
+	}
+	return o.ExcludedFromPriceHistory, true
+}
+
+// HasExcludedFromPriceHistory returns a boolean if a field has been set.
+func (o *AwardDiscountBlock) HasExcludedFromPriceHistory() bool {
+	if o != nil && o.ExcludedFromPriceHistory != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetExcludedFromPriceHistory gets a reference to the given bool and assigns it to the ExcludedFromPriceHistory field.
+func (o *AwardDiscountBlock) SetExcludedFromPriceHistory(v bool) {
+	o.ExcludedFromPriceHistory = &v
+}
+
 func (o AwardDiscountBlock) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if o.Id != nil {
@@ -257,8 +325,14 @@ func (o AwardDiscountBlock) MarshalJSON() ([]byte, error) {
 	if true {
 		toSerialize["partial"] = o.Partial
 	}
+	if o.Scope != nil {
+		toSerialize["scope"] = o.Scope
+	}
 	if true {
 		toSerialize["target"] = o.Target
+	}
+	if o.ExcludedFromPriceHistory != nil {
+		toSerialize["excludedFromPriceHistory"] = o.ExcludedFromPriceHistory
 	}
 	return json.Marshal(toSerialize)
 }

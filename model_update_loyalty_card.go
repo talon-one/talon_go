@@ -19,6 +19,8 @@ type UpdateLoyaltyCard struct {
 	Status string `json:"status"`
 	// Reason for transferring and blocking the loyalty card.
 	BlockReason *string `json:"blockReason,omitempty"`
+	// Set values for the [custom attributes](https://docs.talon.one/docs/dev/concepts/attributes#custom-attributes) of a loyalty card. These attributes must be created in the Campaign Manager before their values can be updated through this endpoint.
+	Attributes *map[string]interface{} `json:"attributes,omitempty"`
 }
 
 // NewUpdateLoyaltyCard instantiates a new UpdateLoyaltyCard object
@@ -95,6 +97,38 @@ func (o *UpdateLoyaltyCard) SetBlockReason(v string) {
 	o.BlockReason = &v
 }
 
+// GetAttributes returns the Attributes field value if set, zero value otherwise.
+func (o *UpdateLoyaltyCard) GetAttributes() map[string]interface{} {
+	if o == nil || o.Attributes == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+	return *o.Attributes
+}
+
+// GetAttributesOk returns a tuple with the Attributes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateLoyaltyCard) GetAttributesOk() (*map[string]interface{}, bool) {
+	if o == nil || o.Attributes == nil {
+		return nil, false
+	}
+	return o.Attributes, true
+}
+
+// HasAttributes returns a boolean if a field has been set.
+func (o *UpdateLoyaltyCard) HasAttributes() bool {
+	if o != nil && o.Attributes != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetAttributes gets a reference to the given map[string]interface{} and assigns it to the Attributes field.
+func (o *UpdateLoyaltyCard) SetAttributes(v map[string]interface{}) {
+	o.Attributes = &v
+}
+
 func (o UpdateLoyaltyCard) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
@@ -102,6 +136,9 @@ func (o UpdateLoyaltyCard) MarshalJSON() ([]byte, error) {
 	}
 	if o.BlockReason != nil {
 		toSerialize["blockReason"] = o.BlockReason
+	}
+	if o.Attributes != nil {
+		toSerialize["attributes"] = o.Attributes
 	}
 	return json.Marshal(toSerialize)
 }

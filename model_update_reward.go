@@ -20,7 +20,7 @@ type UpdateReward struct {
 	Name string `json:"name"`
 	// A description of the reward.
 	Description *string `json:"description,omitempty"`
-	// The status of the reward.
+	// The status of the reward.  **Note:** The status can be set to `active` only when the [reward rule](https://docs.talon.one/docs/product/rewards/overview#reward-rule) has at least one effect.
 	Status                string `json:"status"`
 	EligibilityConditions *Rule  `json:"eligibilityConditions,omitempty"`
 	Rule                  *Rule  `json:"rule,omitempty"`
@@ -28,7 +28,7 @@ type UpdateReward struct {
 	Bindings *[]Binding `json:"bindings,omitempty"`
 	// The loyalty points required to activate the reward. Each object defines the specific loyalty program and subledger from which points are deducted when activating the reward.  **Note:** - Objects with an `id` are updated. - Objects without an `id` are created. - Existing objects omitted from the payload are deleted.
 	PointsRequired *[]RewardPointsRequired `json:"pointsRequired,omitempty"`
-	// The duration for which the customer rewards unlocked from this reward remain active, relative to when the customer reward was unlocked.  The time format is an **integer** followed by one letter indicating the time unit.  Examples: `5D`, `7W`, `10M`, `15Y`.  Available units:  - `D`: days - `W`: weeks - `M`: months - `Y`: years  You can round certain units up or down: - `_D` for rounding down days only. Signifies the start of the day. - `_U` for rounding up days, weeks, months and years. Signifies the end of the day, week, month or year.  This field cannot be used in combination with `expiryDate`. If both `validityDuration` and `expiryDate` are not set, customer rewards have unlimited validity.
+	// The duration for which the customer rewards unlocked from this reward remain active, relative to when the customer reward was unlocked.  The time format is an **integer** followed by one letter indicating the time unit.  Examples: `30m`, `1h`, `5D`, `7W`, `10M`, `15Y`.  Available units:  - `m`: minutes - `h`: hours - `D`: days - `W`: weeks - `M`: months - `Y`: years  You can round certain units up or down: - `_D` for rounding down days only. Signifies the start of the day. - `_U` for rounding up days, weeks, months and years. Signifies the end of the day, week, month or year.  This field cannot be used in combination with `expiryDate`. If both `validityDuration` and `expiryDate` are not set, customer rewards have unlimited validity.
 	ValidityDuration *string `json:"validityDuration,omitempty"`
 	// Expiry date of the customer rewards unlocked from this reward. Customer rewards never expire if this is omitted and `validityDuration` is not set.  **Note:** - The date must be in the future. - This field cannot be used in combination with `validityDuration`.
 	ExpiryDate *time.Time `json:"expiryDate,omitempty"`

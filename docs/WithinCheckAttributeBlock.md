@@ -5,11 +5,11 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Operator** | Pointer to **string** | The range comparison operator. Must be &#x60;within&#x60; or &#x60;not(within)&#x60;. | [optional] 
-**Start** | Pointer to [**map[string]interface{}**](.md) | The start value for the &#x60;within&#x60; operator. | 
-**End** | Pointer to [**map[string]interface{}**](.md) | The end value for the &#x60;within&#x60; operator. | 
-**StartInclusive** | Pointer to **bool** | When &#x60;true&#x60;, the &#x60;start&#x60; value is included in the range for the &#x60;within&#x60; operator. | [optional] 
-**EndInclusive** | Pointer to **bool** | When &#x60;true&#x60;, the &#x60;end&#x60; value is included in the range for the &#x60;within&#x60; operator. | [optional] 
-**TimezoneInsensitive** | Pointer to **bool** | Indicates whether the &#x60;within&#x60; operator ignores time zones and compares the wall-clock time only. When &#x60;false&#x60;, time zones are taken into account. | [optional] 
+**Start** | Pointer to [**map[string]interface{}**](.md) | The start of the range for &#x60;within&#x60; and &#x60;not(within)&#x60;. A time (RFC3339 timestamp, attribute reference, or relative or rounded time object) or a &#x60;MaskedTime&#x60; object. The values for &#x60;start&#x60; and &#x60;end&#x60; must both be times, or both be &#x60;MaskedTime&#x60; objects with the same &#x60;components&#x60;, either &#x60;[\&quot;month\&quot;, \&quot;day\&quot;]&#x60; or &#x60;[\&quot;hour\&quot;, \&quot;minute\&quot;]&#x60;. With &#x60;[\&quot;hour\&quot;, \&quot;minute\&quot;]&#x60;, &#x60;time&#x60; must be an RFC3339 timestamp. | 
+**End** | Pointer to [**map[string]interface{}**](.md) | The end of the range for &#x60;within&#x60; and &#x60;not(within)&#x60;. A time (RFC3339 timestamp, attribute reference, or relative or rounded time object) or a &#x60;MaskedTime&#x60; object. The values for &#x60;start&#x60; and &#x60;end&#x60; must both be times, or both be &#x60;MaskedTime&#x60; objects with the same &#x60;components&#x60;, either &#x60;[\&quot;month\&quot;, \&quot;day\&quot;]&#x60; or &#x60;[\&quot;hour\&quot;, \&quot;minute\&quot;]&#x60;. With &#x60;[\&quot;hour\&quot;, \&quot;minute\&quot;]&#x60;, &#x60;time&#x60; must be an RFC3339 timestamp. | 
+**StartInclusive** | Pointer to **bool** | Whether the range for &#x60;within&#x60; and &#x60;not(within)&#x60; includes &#x60;start&#x60;. Must be &#x60;true&#x60; for &#x60;MaskedTime&#x60; bounds and &#x60;false&#x60; otherwise. Defaults to the required value. | [optional] 
+**EndInclusive** | Pointer to **bool** | Whether the range for &#x60;within&#x60; and &#x60;not(within)&#x60; includes &#x60;end&#x60;. Must be &#x60;true&#x60; for &#x60;MaskedTime&#x60; bounds and &#x60;false&#x60; otherwise. Defaults to the required value. | [optional] 
+**TimezoneInsensitive** | Pointer to **bool** | Only &#x60;false&#x60; is valid for &#x60;within&#x60; and &#x60;not(within)&#x60;. Omitting it has the same effect. | [optional] 
 
 ## Methods
 

@@ -21,6 +21,8 @@ type MCPOAuthTokenRequest struct {
 	Code *string `json:"code,omitempty"`
 	// Client ID. Required for `authorization_code` grant.
 	ClientId *string `json:"client_id,omitempty"`
+	// Client secret for confidential (static) clients. May also be supplied via HTTP Basic authentication. Public clients registered via dynamic client registration omit it.
+	ClientSecret *string `json:"client_secret,omitempty"`
 	// Redirect URI. Required for `authorization_code` grant.
 	RedirectUri *string `json:"redirect_uri,omitempty"`
 	// PKCE code verifier. Required for `authorization_code` grant.
@@ -135,6 +137,38 @@ func (o *MCPOAuthTokenRequest) SetClientId(v string) {
 	o.ClientId = &v
 }
 
+// GetClientSecret returns the ClientSecret field value if set, zero value otherwise.
+func (o *MCPOAuthTokenRequest) GetClientSecret() string {
+	if o == nil || o.ClientSecret == nil {
+		var ret string
+		return ret
+	}
+	return *o.ClientSecret
+}
+
+// GetClientSecretOk returns a tuple with the ClientSecret field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *MCPOAuthTokenRequest) GetClientSecretOk() (*string, bool) {
+	if o == nil || o.ClientSecret == nil {
+		return nil, false
+	}
+	return o.ClientSecret, true
+}
+
+// HasClientSecret returns a boolean if a field has been set.
+func (o *MCPOAuthTokenRequest) HasClientSecret() bool {
+	if o != nil && o.ClientSecret != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetClientSecret gets a reference to the given string and assigns it to the ClientSecret field.
+func (o *MCPOAuthTokenRequest) SetClientSecret(v string) {
+	o.ClientSecret = &v
+}
+
 // GetRedirectUri returns the RedirectUri field value if set, zero value otherwise.
 func (o *MCPOAuthTokenRequest) GetRedirectUri() string {
 	if o == nil || o.RedirectUri == nil {
@@ -241,6 +275,9 @@ func (o MCPOAuthTokenRequest) MarshalJSON() ([]byte, error) {
 	}
 	if o.ClientId != nil {
 		toSerialize["client_id"] = o.ClientId
+	}
+	if o.ClientSecret != nil {
+		toSerialize["client_secret"] = o.ClientSecret
 	}
 	if o.RedirectUri != nil {
 		toSerialize["redirect_uri"] = o.RedirectUri

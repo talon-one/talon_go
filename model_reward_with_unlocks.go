@@ -24,7 +24,7 @@ type RewardWithUnlocks struct {
 	// Customer-facing description of the reward.
 	Description *string      `json:"description,omitempty"`
 	Rule        RuleMetadata `json:"rule"`
-	// The customer profile's unlocks of this reward that are not yet `used`.
+	// The instances of this reward that the customer has unlocked but not used. Expired customer rewards are not returned.
 	Unlocked *[]CustomerReward `json:"unlocked,omitempty"`
 }
 

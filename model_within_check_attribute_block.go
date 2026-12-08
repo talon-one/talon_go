@@ -17,15 +17,15 @@ import (
 type WithinCheckAttributeBlock struct {
 	// The range comparison operator. Must be `within` or `not(within)`.
 	Operator *string `json:"operator,omitempty"`
-	// The start value for the `within` operator.
+	// The start of the range for `within` and `not(within)`. A time (RFC3339 timestamp, attribute reference, or relative or rounded time object) or a `MaskedTime` object. The values for `start` and `end` must both be times, or both be `MaskedTime` objects with the same `components`, either `[\"month\", \"day\"]` or `[\"hour\", \"minute\"]`. With `[\"hour\", \"minute\"]`, `time` must be an RFC3339 timestamp.
 	Start map[string]interface{} `json:"start"`
-	// The end value for the `within` operator.
+	// The end of the range for `within` and `not(within)`. A time (RFC3339 timestamp, attribute reference, or relative or rounded time object) or a `MaskedTime` object. The values for `start` and `end` must both be times, or both be `MaskedTime` objects with the same `components`, either `[\"month\", \"day\"]` or `[\"hour\", \"minute\"]`. With `[\"hour\", \"minute\"]`, `time` must be an RFC3339 timestamp.
 	End map[string]interface{} `json:"end"`
-	// When `true`, the `start` value is included in the range for the `within` operator.
+	// Whether the range for `within` and `not(within)` includes `start`. Must be `true` for `MaskedTime` bounds and `false` otherwise. Defaults to the required value.
 	StartInclusive *bool `json:"startInclusive,omitempty"`
-	// When `true`, the `end` value is included in the range for the `within` operator.
+	// Whether the range for `within` and `not(within)` includes `end`. Must be `true` for `MaskedTime` bounds and `false` otherwise. Defaults to the required value.
 	EndInclusive *bool `json:"endInclusive,omitempty"`
-	// Indicates whether the `within` operator ignores time zones and compares the wall-clock time only. When `false`, time zones are taken into account.
+	// Only `false` is valid for `within` and `not(within)`. Omitting it has the same effect.
 	TimezoneInsensitive *bool `json:"timezoneInsensitive,omitempty"`
 }
 

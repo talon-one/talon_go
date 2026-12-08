@@ -20,6 +20,11 @@ Name | Type | Description | Notes
 **Details** | Pointer to **string** | More details about the failure. | [optional] 
 **EvaluationGroupID** | Pointer to **int64** | The ID of the evaluation group. For more information, see [Managing campaign evaluation](https://docs.talon.one/docs/product/applications/managing-campaign-evaluation). | [optional] 
 **EvaluationGroupMode** | Pointer to **string** | The evaluation mode of the evaluation group. For more information, see [Managing campaign evaluation](https://docs.talon.one/docs/product/applications/managing-campaign-evaluation). | [optional] 
+**BudgetAction** | Pointer to **string** | The limitable action of the budget limit that was reached. | [optional] 
+**BudgetLimit** | Pointer to **float32** | The configured budget limit that was reached. | [optional] 
+**BudgetCounter** | Pointer to **float32** | The value of the budget counter at the time the limit was reached. | [optional] 
+**BudgetDelta** | Pointer to **float32** | The value that the budget counter was about to be increased by when the budget limit was reached. Adding this value to &#x60;budgetCounter&#x60; will exceed &#x60;budgetLimit&#x60;. | [optional] 
+**BudgetEntities** | Pointer to **[]string** | The entities that the reached budget limit applies to. | [optional] 
 
 ## Methods
 
@@ -414,6 +419,131 @@ SetEvaluationGroupMode sets EvaluationGroupMode field to given value.
 `func (o *RuleFailureReason) HasEvaluationGroupMode() bool`
 
 HasEvaluationGroupMode returns a boolean if a field has been set.
+
+### GetBudgetAction
+
+`func (o *RuleFailureReason) GetBudgetAction() string`
+
+GetBudgetAction returns the BudgetAction field if non-nil, zero value otherwise.
+
+### GetBudgetActionOk
+
+`func (o *RuleFailureReason) GetBudgetActionOk() (*string, bool)`
+
+GetBudgetActionOk returns a tuple with the BudgetAction field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetBudgetAction
+
+`func (o *RuleFailureReason) SetBudgetAction(v string)`
+
+SetBudgetAction sets BudgetAction field to given value.
+
+### HasBudgetAction
+
+`func (o *RuleFailureReason) HasBudgetAction() bool`
+
+HasBudgetAction returns a boolean if a field has been set.
+
+### GetBudgetLimit
+
+`func (o *RuleFailureReason) GetBudgetLimit() float32`
+
+GetBudgetLimit returns the BudgetLimit field if non-nil, zero value otherwise.
+
+### GetBudgetLimitOk
+
+`func (o *RuleFailureReason) GetBudgetLimitOk() (*float32, bool)`
+
+GetBudgetLimitOk returns a tuple with the BudgetLimit field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetBudgetLimit
+
+`func (o *RuleFailureReason) SetBudgetLimit(v float32)`
+
+SetBudgetLimit sets BudgetLimit field to given value.
+
+### HasBudgetLimit
+
+`func (o *RuleFailureReason) HasBudgetLimit() bool`
+
+HasBudgetLimit returns a boolean if a field has been set.
+
+### GetBudgetCounter
+
+`func (o *RuleFailureReason) GetBudgetCounter() float32`
+
+GetBudgetCounter returns the BudgetCounter field if non-nil, zero value otherwise.
+
+### GetBudgetCounterOk
+
+`func (o *RuleFailureReason) GetBudgetCounterOk() (*float32, bool)`
+
+GetBudgetCounterOk returns a tuple with the BudgetCounter field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetBudgetCounter
+
+`func (o *RuleFailureReason) SetBudgetCounter(v float32)`
+
+SetBudgetCounter sets BudgetCounter field to given value.
+
+### HasBudgetCounter
+
+`func (o *RuleFailureReason) HasBudgetCounter() bool`
+
+HasBudgetCounter returns a boolean if a field has been set.
+
+### GetBudgetDelta
+
+`func (o *RuleFailureReason) GetBudgetDelta() float32`
+
+GetBudgetDelta returns the BudgetDelta field if non-nil, zero value otherwise.
+
+### GetBudgetDeltaOk
+
+`func (o *RuleFailureReason) GetBudgetDeltaOk() (*float32, bool)`
+
+GetBudgetDeltaOk returns a tuple with the BudgetDelta field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetBudgetDelta
+
+`func (o *RuleFailureReason) SetBudgetDelta(v float32)`
+
+SetBudgetDelta sets BudgetDelta field to given value.
+
+### HasBudgetDelta
+
+`func (o *RuleFailureReason) HasBudgetDelta() bool`
+
+HasBudgetDelta returns a boolean if a field has been set.
+
+### GetBudgetEntities
+
+`func (o *RuleFailureReason) GetBudgetEntities() []string`
+
+GetBudgetEntities returns the BudgetEntities field if non-nil, zero value otherwise.
+
+### GetBudgetEntitiesOk
+
+`func (o *RuleFailureReason) GetBudgetEntitiesOk() (*[]string, bool)`
+
+GetBudgetEntitiesOk returns a tuple with the BudgetEntities field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetBudgetEntities
+
+`func (o *RuleFailureReason) SetBudgetEntities(v []string)`
+
+SetBudgetEntities sets BudgetEntities field to given value.
+
+### HasBudgetEntities
+
+`func (o *RuleFailureReason) HasBudgetEntities() bool`
+
+HasBudgetEntities returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

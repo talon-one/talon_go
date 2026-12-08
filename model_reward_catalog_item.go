@@ -11,6 +11,7 @@ package talon
 
 import (
 	"encoding/json"
+	"time"
 )
 
 // RewardCatalogItem A reward returned by the rewards catalog Integration API endpoint.
@@ -25,6 +26,10 @@ type RewardCatalogItem struct {
 	PointsRequired *[]RewardPointsRequired `json:"pointsRequired,omitempty"`
 	Rule           RuleMetadata            `json:"rule"`
 	Eligibility    *RewardEligibility      `json:"eligibility,omitempty"`
+	// The duration for which the customer rewards unlocked from this reward remain active, relative to when the customer reward was unlocked.  The time format is an **integer** followed by one letter indicating the time unit.  Examples: `30m`, `1h`, `5D`, `7W`, `10M`, `15Y`.  Available units:  - `m`: minutes - `h`: hours - `D`: days - `W`: weeks - `M`: months - `Y`: years  Certain units can be rounded up or down: - `_D` for rounding down days only. Signifies the start of the day. - `_U` for rounding up days, weeks, months and years. Signifies the end of the day, week, month or year.  This field is not returned in combination with `expiryDate`. If both `validityDuration` and `expiryDate` are not returned, customer rewards have unlimited validity.
+	ValidityDuration *string `json:"validityDuration,omitempty"`
+	// Expiry date of the customer rewards unlocked from this reward. Customer rewards never expire if this is omitted and `validityDuration` is not set.  **Note:** - This field is not returned in combination with `validityDuration`.
+	ExpiryDate *time.Time `json:"expiryDate,omitempty"`
 }
 
 // NewRewardCatalogItem instantiates a new RewardCatalogItem object
@@ -215,6 +220,70 @@ func (o *RewardCatalogItem) SetEligibility(v RewardEligibility) {
 	o.Eligibility = &v
 }
 
+// GetValidityDuration returns the ValidityDuration field value if set, zero value otherwise.
+func (o *RewardCatalogItem) GetValidityDuration() string {
+	if o == nil || o.ValidityDuration == nil {
+		var ret string
+		return ret
+	}
+	return *o.ValidityDuration
+}
+
+// GetValidityDurationOk returns a tuple with the ValidityDuration field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RewardCatalogItem) GetValidityDurationOk() (*string, bool) {
+	if o == nil || o.ValidityDuration == nil {
+		return nil, false
+	}
+	return o.ValidityDuration, true
+}
+
+// HasValidityDuration returns a boolean if a field has been set.
+func (o *RewardCatalogItem) HasValidityDuration() bool {
+	if o != nil && o.ValidityDuration != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetValidityDuration gets a reference to the given string and assigns it to the ValidityDuration field.
+func (o *RewardCatalogItem) SetValidityDuration(v string) {
+	o.ValidityDuration = &v
+}
+
+// GetExpiryDate returns the ExpiryDate field value if set, zero value otherwise.
+func (o *RewardCatalogItem) GetExpiryDate() time.Time {
+	if o == nil || o.ExpiryDate == nil {
+		var ret time.Time
+		return ret
+	}
+	return *o.ExpiryDate
+}
+
+// GetExpiryDateOk returns a tuple with the ExpiryDate field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RewardCatalogItem) GetExpiryDateOk() (*time.Time, bool) {
+	if o == nil || o.ExpiryDate == nil {
+		return nil, false
+	}
+	return o.ExpiryDate, true
+}
+
+// HasExpiryDate returns a boolean if a field has been set.
+func (o *RewardCatalogItem) HasExpiryDate() bool {
+	if o != nil && o.ExpiryDate != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetExpiryDate gets a reference to the given time.Time and assigns it to the ExpiryDate field.
+func (o *RewardCatalogItem) SetExpiryDate(v time.Time) {
+	o.ExpiryDate = &v
+}
+
 func (o RewardCatalogItem) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
@@ -234,6 +303,12 @@ func (o RewardCatalogItem) MarshalJSON() ([]byte, error) {
 	}
 	if o.Eligibility != nil {
 		toSerialize["eligibility"] = o.Eligibility
+	}
+	if o.ValidityDuration != nil {
+		toSerialize["validityDuration"] = o.ValidityDuration
+	}
+	if o.ExpiryDate != nil {
+		toSerialize["expiryDate"] = o.ExpiryDate
 	}
 	return json.Marshal(toSerialize)
 }

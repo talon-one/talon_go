@@ -24,8 +24,9 @@ type CheckTierBlock struct {
 	// An indicator of how the block compares its elements.
 	Operator string `json:"operator"`
 	// The name of the subledger to check a customer's tier in. Can be empty if this block checks the loyalty program's main ledger instead of a subledger. A subledger can only be used when the loyalty program that the tier is in has subledgers enabled. To specify the main ledger, provide an empty string (\"\").
-	Subledger string             `json:"subledger"`
-	Tier      TierBlockReference `json:"tier"`
+	Subledger string                        `json:"subledger"`
+	Tier      TierBlockReference            `json:"tier"`
+	Program   *LoyaltyProgramBlockReference `json:"program,omitempty"`
 	// Promotion blocks evaluated when this block fails or returns false.
 	OnFailure *[]map[string]interface{} `json:"onFailure,omitempty"`
 }
@@ -211,6 +212,38 @@ func (o *CheckTierBlock) SetTier(v TierBlockReference) {
 	o.Tier = v
 }
 
+// GetProgram returns the Program field value if set, zero value otherwise.
+func (o *CheckTierBlock) GetProgram() LoyaltyProgramBlockReference {
+	if o == nil || o.Program == nil {
+		var ret LoyaltyProgramBlockReference
+		return ret
+	}
+	return *o.Program
+}
+
+// GetProgramOk returns a tuple with the Program field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CheckTierBlock) GetProgramOk() (*LoyaltyProgramBlockReference, bool) {
+	if o == nil || o.Program == nil {
+		return nil, false
+	}
+	return o.Program, true
+}
+
+// HasProgram returns a boolean if a field has been set.
+func (o *CheckTierBlock) HasProgram() bool {
+	if o != nil && o.Program != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetProgram gets a reference to the given LoyaltyProgramBlockReference and assigns it to the Program field.
+func (o *CheckTierBlock) SetProgram(v LoyaltyProgramBlockReference) {
+	o.Program = &v
+}
+
 // GetOnFailure returns the OnFailure field value if set, zero value otherwise.
 func (o *CheckTierBlock) GetOnFailure() []map[string]interface{} {
 	if o == nil || o.OnFailure == nil {
@@ -262,6 +295,9 @@ func (o CheckTierBlock) MarshalJSON() ([]byte, error) {
 	}
 	if true {
 		toSerialize["tier"] = o.Tier
+	}
+	if o.Program != nil {
+		toSerialize["program"] = o.Program
 	}
 	if o.OnFailure != nil {
 		toSerialize["onFailure"] = o.OnFailure

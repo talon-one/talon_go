@@ -32,6 +32,8 @@ type ExpiringPointsData struct {
 	AwaitsActivation *bool `json:"AwaitsActivation,omitempty"`
 	// The duration for which the points remain active, relative to the activation date.  **Note**: This only applies to points for which `AwaitsActivation` is `true` and `ExpiryDate` is not set.
 	ValidityDuration *string `json:"ValidityDuration,omitempty"`
+	// The identifier of the points addition transaction in the loyalty ledger  that the expiring points come from. Each entry in `Data` refers to the  points of one addition transaction.  You can use this property to match the expiring points with deductions  in the loyalty ledger. This shows whether the points expired unused or  were redeemed before they expired.
+	TransactionUUID *string `json:"TransactionUUID,omitempty"`
 }
 
 // NewExpiringPointsData instantiates a new ExpiringPointsData object
@@ -272,6 +274,38 @@ func (o *ExpiringPointsData) SetValidityDuration(v string) {
 	o.ValidityDuration = &v
 }
 
+// GetTransactionUUID returns the TransactionUUID field value if set, zero value otherwise.
+func (o *ExpiringPointsData) GetTransactionUUID() string {
+	if o == nil || o.TransactionUUID == nil {
+		var ret string
+		return ret
+	}
+	return *o.TransactionUUID
+}
+
+// GetTransactionUUIDOk returns a tuple with the TransactionUUID field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ExpiringPointsData) GetTransactionUUIDOk() (*string, bool) {
+	if o == nil || o.TransactionUUID == nil {
+		return nil, false
+	}
+	return o.TransactionUUID, true
+}
+
+// HasTransactionUUID returns a boolean if a field has been set.
+func (o *ExpiringPointsData) HasTransactionUUID() bool {
+	if o != nil && o.TransactionUUID != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetTransactionUUID gets a reference to the given string and assigns it to the TransactionUUID field.
+func (o *ExpiringPointsData) SetTransactionUUID(v string) {
+	o.TransactionUUID = &v
+}
+
 func (o ExpiringPointsData) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
@@ -297,6 +331,9 @@ func (o ExpiringPointsData) MarshalJSON() ([]byte, error) {
 	}
 	if o.ValidityDuration != nil {
 		toSerialize["ValidityDuration"] = o.ValidityDuration
+	}
+	if o.TransactionUUID != nil {
+		toSerialize["TransactionUUID"] = o.TransactionUUID
 	}
 	return json.Marshal(toSerialize)
 }

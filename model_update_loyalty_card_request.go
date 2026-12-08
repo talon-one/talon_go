@@ -17,6 +17,8 @@ import (
 type UpdateLoyaltyCardRequest struct {
 	// Status of the loyalty card. Can be `active` or `inactive`.
 	Status *string `json:"status,omitempty"`
+	// Set values for the [custom attributes](https://docs.talon.one/docs/dev/concepts/attributes#custom-attributes) of a loyalty card. These attributes must be created in the Campaign Manager before their values can be updated through this endpoint.
+	Attributes *map[string]interface{} `json:"attributes,omitempty"`
 }
 
 // NewUpdateLoyaltyCardRequest instantiates a new UpdateLoyaltyCardRequest object
@@ -68,10 +70,45 @@ func (o *UpdateLoyaltyCardRequest) SetStatus(v string) {
 	o.Status = &v
 }
 
+// GetAttributes returns the Attributes field value if set, zero value otherwise.
+func (o *UpdateLoyaltyCardRequest) GetAttributes() map[string]interface{} {
+	if o == nil || o.Attributes == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+	return *o.Attributes
+}
+
+// GetAttributesOk returns a tuple with the Attributes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateLoyaltyCardRequest) GetAttributesOk() (*map[string]interface{}, bool) {
+	if o == nil || o.Attributes == nil {
+		return nil, false
+	}
+	return o.Attributes, true
+}
+
+// HasAttributes returns a boolean if a field has been set.
+func (o *UpdateLoyaltyCardRequest) HasAttributes() bool {
+	if o != nil && o.Attributes != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetAttributes gets a reference to the given map[string]interface{} and assigns it to the Attributes field.
+func (o *UpdateLoyaltyCardRequest) SetAttributes(v map[string]interface{}) {
+	o.Attributes = &v
+}
+
 func (o UpdateLoyaltyCardRequest) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if o.Status != nil {
 		toSerialize["status"] = o.Status
+	}
+	if o.Attributes != nil {
+		toSerialize["attributes"] = o.Attributes
 	}
 	return json.Marshal(toSerialize)
 }

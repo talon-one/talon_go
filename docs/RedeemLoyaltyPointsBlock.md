@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **Id** | Pointer to **string** | Unique identifier for this block. | [optional] [readonly] 
 **Type** | Pointer to **string** | Identifies the block variant and determines which additional properties are present in it. | 
 **Tags** | Pointer to **[]string** | Semantic labels attached to this block. | [optional] [readonly] 
-**Program** | Pointer to [**RedeemLoyaltyPointsBlockProgram**](RedeemLoyaltyPointsBlock_program.md) |  | 
+**Program** | Pointer to [**LoyaltyProgramBlockReference**](LoyaltyProgramBlockReference.md) |  | 
 **Subledger** | Pointer to **string** | The name of the subledger to deduct points from. Can be empty if this block deducts from the loyalty program&#39;s main ledger instead of a subledger. | 
 **Value** | Pointer to [**map[string]interface{}**](.md) | Number of points to deduct. Either a numeric scalar or a &#x60;{{expression}}&#x60; string that resolves to a number at evaluation time. | 
 **Name** | Pointer to **string** | A custom description recorded as the reason for the point deduction. | [optional] 
@@ -16,7 +16,7 @@ Name | Type | Description | Notes
 
 ### NewRedeemLoyaltyPointsBlock
 
-`func NewRedeemLoyaltyPointsBlock(type_ string, program RedeemLoyaltyPointsBlockProgram, subledger string, value map[string]interface{}, ) *RedeemLoyaltyPointsBlock`
+`func NewRedeemLoyaltyPointsBlock(type_ string, program LoyaltyProgramBlockReference, subledger string, value map[string]interface{}, ) *RedeemLoyaltyPointsBlock`
 
 NewRedeemLoyaltyPointsBlock instantiates a new RedeemLoyaltyPointsBlock object
 This constructor will assign default values to properties that have it defined,
@@ -103,20 +103,20 @@ HasTags returns a boolean if a field has been set.
 
 ### GetProgram
 
-`func (o *RedeemLoyaltyPointsBlock) GetProgram() RedeemLoyaltyPointsBlockProgram`
+`func (o *RedeemLoyaltyPointsBlock) GetProgram() LoyaltyProgramBlockReference`
 
 GetProgram returns the Program field if non-nil, zero value otherwise.
 
 ### GetProgramOk
 
-`func (o *RedeemLoyaltyPointsBlock) GetProgramOk() (*RedeemLoyaltyPointsBlockProgram, bool)`
+`func (o *RedeemLoyaltyPointsBlock) GetProgramOk() (*LoyaltyProgramBlockReference, bool)`
 
 GetProgramOk returns a tuple with the Program field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetProgram
 
-`func (o *RedeemLoyaltyPointsBlock) SetProgram(v RedeemLoyaltyPointsBlockProgram)`
+`func (o *RedeemLoyaltyPointsBlock) SetProgram(v LoyaltyProgramBlockReference)`
 
 SetProgram sets Program field to given value.
 

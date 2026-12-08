@@ -22,8 +22,8 @@ type AwardLoyaltyPointsBlock struct {
 	// Semantic labels attached to this block.
 	Tags *[]string `json:"tags,omitempty"`
 	// The human-readable label attached to the awarded points.
-	Name    string                         `json:"name"`
-	Program AwardLoyaltyPointsBlockProgram `json:"program"`
+	Name    string                       `json:"name"`
+	Program LoyaltyProgramBlockReference `json:"program"`
 	// The customer profile that receives the points. `Current` targets the customer in the current session; `Advocate` targets the person who invited their friend via referral program.
 	Recipient string `json:"recipient"`
 	// The name of the subledger to add points to. Can be empty if this block adds points to the loyalty program's main ledger instead of a subledger.
@@ -50,7 +50,7 @@ type AwardLoyaltyPointsBlock struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func BuildAwardLoyaltyPointsBlock(type_ string, name string, program AwardLoyaltyPointsBlockProgram, recipient string, subledger string, target map[string]interface{}, value map[string]interface{}) *AwardLoyaltyPointsBlock {
+func BuildAwardLoyaltyPointsBlock(type_ string, name string, program LoyaltyProgramBlockReference, recipient string, subledger string, target map[string]interface{}, value map[string]interface{}) *AwardLoyaltyPointsBlock {
 	this := AwardLoyaltyPointsBlock{}
 	this.Type = type_
 	this.Name = name
@@ -183,9 +183,9 @@ func (o *AwardLoyaltyPointsBlock) SetName(v string) {
 }
 
 // GetProgram returns the Program field value
-func (o *AwardLoyaltyPointsBlock) GetProgram() AwardLoyaltyPointsBlockProgram {
+func (o *AwardLoyaltyPointsBlock) GetProgram() LoyaltyProgramBlockReference {
 	if o == nil {
-		var ret AwardLoyaltyPointsBlockProgram
+		var ret LoyaltyProgramBlockReference
 		return ret
 	}
 
@@ -194,7 +194,7 @@ func (o *AwardLoyaltyPointsBlock) GetProgram() AwardLoyaltyPointsBlockProgram {
 
 // GetProgramOk returns a tuple with the Program field value
 // and a boolean to check if the value has been set.
-func (o *AwardLoyaltyPointsBlock) GetProgramOk() (*AwardLoyaltyPointsBlockProgram, bool) {
+func (o *AwardLoyaltyPointsBlock) GetProgramOk() (*LoyaltyProgramBlockReference, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -202,7 +202,7 @@ func (o *AwardLoyaltyPointsBlock) GetProgramOk() (*AwardLoyaltyPointsBlockProgra
 }
 
 // SetProgram sets field value
-func (o *AwardLoyaltyPointsBlock) SetProgram(v AwardLoyaltyPointsBlockProgram) {
+func (o *AwardLoyaltyPointsBlock) SetProgram(v LoyaltyProgramBlockReference) {
 	o.Program = v
 }
 

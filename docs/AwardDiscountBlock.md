@@ -10,7 +10,9 @@ Name | Type | Description | Notes
 **Name** | Pointer to **string** | The human-readable label attached to the discount. | 
 **Value** | Pointer to [**map[string]interface{}**](.md) | Discount amount. Either a numeric scalar or a &#x60;{{expression}}&#x60; string that resolves to a number at evaluation time. | 
 **Partial** | Pointer to **bool** | Whether to apply a partial discount when the requested value exceeds the configured budget. | 
+**Scope** | Pointer to **string** | The scope the discount applies to. Determined by the &#x60;target&#x60;.   For a &#x60;cart&#x60; target, the discount applies to the whole session: - &#x60;item&#x60; applies to the cart items only. - &#x60;additionalCost&#x60; applies to the additional costs only. - &#x60;cart&#x60; applies to both cart items and additional costs.  For per-item targets (&#x60;allItems&#x60;, &#x60;selector&#x60;, &#x60;globalFilter&#x60;, and &#x60;bundle&#x60;), the discount applies to each matched item: - &#x60;item&#x60; applies to the item&#39;s price, excluding its additional costs. - &#x60;additionalCost&#x60; applies to the item&#39;s additional costs only. - &#x60;cart&#x60; applies to the item&#39;s price and its additional costs.   If omitted, the Application&#39;s default discount scope is used. Not supported for prorated targets or for the &#x60;additionalCost&#x60; target. | [optional] 
 **Target** | Pointer to [**map[string]interface{}**](.md) | Identifies the scope a discount applies to. The &#x60;type&#x60; field selects the concrete target variant. | 
+**ExcludedFromPriceHistory** | Pointer to **bool** | When set to &#x60;true&#x60;, the applied discount is excluded from the item&#39;s [price history](https://docs.talon.one/docs/dev/integration-guides/best-prior-price#price-history). | [optional] 
 
 ## Methods
 
@@ -161,6 +163,31 @@ and a boolean to check if the value has been set.
 SetPartial sets Partial field to given value.
 
 
+### GetScope
+
+`func (o *AwardDiscountBlock) GetScope() string`
+
+GetScope returns the Scope field if non-nil, zero value otherwise.
+
+### GetScopeOk
+
+`func (o *AwardDiscountBlock) GetScopeOk() (*string, bool)`
+
+GetScopeOk returns a tuple with the Scope field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetScope
+
+`func (o *AwardDiscountBlock) SetScope(v string)`
+
+SetScope sets Scope field to given value.
+
+### HasScope
+
+`func (o *AwardDiscountBlock) HasScope() bool`
+
+HasScope returns a boolean if a field has been set.
+
 ### GetTarget
 
 `func (o *AwardDiscountBlock) GetTarget() map[string]interface{}`
@@ -180,6 +207,31 @@ and a boolean to check if the value has been set.
 
 SetTarget sets Target field to given value.
 
+
+### GetExcludedFromPriceHistory
+
+`func (o *AwardDiscountBlock) GetExcludedFromPriceHistory() bool`
+
+GetExcludedFromPriceHistory returns the ExcludedFromPriceHistory field if non-nil, zero value otherwise.
+
+### GetExcludedFromPriceHistoryOk
+
+`func (o *AwardDiscountBlock) GetExcludedFromPriceHistoryOk() (*bool, bool)`
+
+GetExcludedFromPriceHistoryOk returns a tuple with the ExcludedFromPriceHistory field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetExcludedFromPriceHistory
+
+`func (o *AwardDiscountBlock) SetExcludedFromPriceHistory(v bool)`
+
+SetExcludedFromPriceHistory sets ExcludedFromPriceHistory field to given value.
+
+### HasExcludedFromPriceHistory
+
+`func (o *AwardDiscountBlock) HasExcludedFromPriceHistory() bool`
+
+HasExcludedFromPriceHistory returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

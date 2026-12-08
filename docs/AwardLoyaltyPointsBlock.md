@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **Type** | Pointer to **string** | Identifies the block variant and determines which additional properties are present in it. | 
 **Tags** | Pointer to **[]string** | Semantic labels attached to this block. | [optional] [readonly] 
 **Name** | Pointer to **string** | The human-readable label attached to the awarded points. | 
-**Program** | Pointer to [**AwardLoyaltyPointsBlockProgram**](AwardLoyaltyPointsBlock_program.md) |  | 
+**Program** | Pointer to [**LoyaltyProgramBlockReference**](LoyaltyProgramBlockReference.md) |  | 
 **Recipient** | Pointer to **string** | The customer profile that receives the points. &#x60;Current&#x60; targets the customer in the current session; &#x60;Advocate&#x60; targets the person who invited their friend via referral program. | 
 **Subledger** | Pointer to **string** | The name of the subledger to add points to. Can be empty if this block adds points to the loyalty program&#39;s main ledger instead of a subledger. | 
 **Target** | Pointer to [**map[string]interface{}**](.md) | Identifies the scope over which loyalty points are awarded. The &#x60;type&#x60; field selects the target variant. | 
@@ -24,7 +24,7 @@ Name | Type | Description | Notes
 
 ### NewAwardLoyaltyPointsBlock
 
-`func NewAwardLoyaltyPointsBlock(type_ string, name string, program AwardLoyaltyPointsBlockProgram, recipient string, subledger string, target map[string]interface{}, value map[string]interface{}, ) *AwardLoyaltyPointsBlock`
+`func NewAwardLoyaltyPointsBlock(type_ string, name string, program LoyaltyProgramBlockReference, recipient string, subledger string, target map[string]interface{}, value map[string]interface{}, ) *AwardLoyaltyPointsBlock`
 
 NewAwardLoyaltyPointsBlock instantiates a new AwardLoyaltyPointsBlock object
 This constructor will assign default values to properties that have it defined,
@@ -131,20 +131,20 @@ SetName sets Name field to given value.
 
 ### GetProgram
 
-`func (o *AwardLoyaltyPointsBlock) GetProgram() AwardLoyaltyPointsBlockProgram`
+`func (o *AwardLoyaltyPointsBlock) GetProgram() LoyaltyProgramBlockReference`
 
 GetProgram returns the Program field if non-nil, zero value otherwise.
 
 ### GetProgramOk
 
-`func (o *AwardLoyaltyPointsBlock) GetProgramOk() (*AwardLoyaltyPointsBlockProgram, bool)`
+`func (o *AwardLoyaltyPointsBlock) GetProgramOk() (*LoyaltyProgramBlockReference, bool)`
 
 GetProgramOk returns a tuple with the Program field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetProgram
 
-`func (o *AwardLoyaltyPointsBlock) SetProgram(v AwardLoyaltyPointsBlockProgram)`
+`func (o *AwardLoyaltyPointsBlock) SetProgram(v LoyaltyProgramBlockReference)`
 
 SetProgram sets Program field to given value.
 

@@ -203,7 +203,9 @@ func (r apiBestPriorPriceRequest) Body(body BestPriorPriceRequest) apiBestPriorP
 
 /*
 BestPriorPrice Fetch best prior price
-Returns the best prior price based on historical pricing data for the specified SKUs within a defined timeframe.
+Returns the best prior price based on price records (historical price data) for the specified SKUs within a defined timeframe.
+
+For more information, see the [docs](https://docs.talon.one/docs/dev/integration-guides/best-prior-price).
 
   - @param ctx _context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 
@@ -2132,7 +2134,26 @@ func (r apiGetCustomerAchievementsRequest) Skip(skip int64) apiGetCustomerAchiev
 
 /*
 GetCustomerAchievements List customer's available achievements
-Retrieve all the achievements available to a given customer and their progress in them.
+Retrieve all the achievements available to a given customer and their progress
+in them. Use this endpoint to build an achievements page where customers can
+browse the achievements they can participate in and see the details of each one.
+
+The response contains one entry for each active achievement connected to
+the Application, whether or not the customer has started it. Each entry
+includes the achievement's details such as `target` and `period`, and the
+customer's progress in the achievement. If the customer has not started
+the achievement, `currentProgress.status` is `not_started`.
+
+> [!note] The [List customer data](https://docs.talon.one/integration-api#tag/Customer-profiles/operation/getCustomerInventory)
+> endpoint also returns achievement data when `achievements=true`, but with a
+> different scope and structure:
+> - It returns only the achievements the customer has started, completed, or
+>  that have expired for them, one entry per progress record. Achievements the
+>  customer has not started are not returned.
+> - The results cannot be filtered or paginated.
+>
+> Use this endpoint when you need the customer's achievement progress
+> together with other customer data, such as loyalty or coupons, in a single request.
 
   - @param ctx _context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
   - @param integrationId The integration identifier for this customer profile. Must be: - Unique within the deployment. - Stable for the customer. Do not use an ID that the customer can update themselves. For example, you can use a database ID.  Once set, you cannot update this identifier.
@@ -2338,10 +2359,22 @@ func (r apiGetCustomerInventoryRequest) UnlockedRewards(unlockedRewards bool) ap
 
 /*
 GetCustomerInventory List customer data
-Return the customer inventory regarding entities referencing this customer profile's `integrationId`.
+Return a snapshot of the customer profile including the entities referencing this customer
+profile's `integrationId`. Typical entities returned are: customer profile information, referral codes,
+loyalty points, loyalty cards, reserved coupons and achievements.
 
-Typical entities returned are: customer profile information, referral codes, loyalty points, loyalty cards and reserved coupons.
-Reserved coupons also include redeemed coupons.
+> [!note] Reserved coupons also include redeemed coupons.
+
+When `achievements=true`, the `achievements` array contains the customer's progress
+in the achievements they have participated in. Only achievements the customer
+has started are returned, whether they are in progress, completed, or expired.
+
+Recurring achievements can appear more than once, once per iteration. The
+achievements cannot be filtered or paginated.
+
+> [!note] To list all the achievements available to the customer, including the ones
+> they have not started, and to filter or paginate the results, use the [List customer's available achievements](https://docs.talon.one/integration-api#tag/Achievements/operation/getCustomerAchievements)
+> endpoint.
 
   - @param ctx _context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
   - @param integrationId The integration ID of the customer profile. You can get the `integrationId` of a profile using: - A customer session integration ID with the [Update customer session](https://docs.talon.one/integration-api#tag/Customer-sessions/operation/updateCustomerSessionV2) endpoint. - The Management API with the [List application's customers](https://docs.talon.one/management-api#tag/Customer-data/operation/getApplicationCustomers) endpoint.
@@ -2691,13 +2724,16 @@ type apiGetCustomerSessionRequest struct {
 GetCustomerSession Get customer session
 Get the details of the given customer session.
 
-You can get the same data via other endpoints that also apply changes, which can help you save requests and increase performance. See:
+You can get the same data via other endpoints that also apply changes, which
+can help you save requests and increase performance. See:
 
-- [Update customer session](#tag/Customer-sessions/operation/updateCustomerSessionV2)
-- [Update customer profile](#tag/Customer-profiles/operation/updateCustomerProfileV2)
+- [Update customer
+session](#tag/Customer-sessions/operation/updateCustomerSessionV2)
+- [Update customer
+profile](#tag/Customer-profiles/operation/updateCustomerProfileV2)
 
   - @param ctx _context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-  - @param customerSessionId The `integration ID` of the customer session. You set this ID when you create a customer session.  You can see existing customer session integration IDs in the Campaign Manager's **Sessions** menu, or via the [List Application session](https://docs.talon.one/management-api#tag/Customer-data/operation/getApplicationSessions) endpoint. **Notes**: - There is no length limit for this ID. - It must be URL-encoded. For example, replace spaces with `%20`. [Learn more](https://www.w3schools.com/tags/ref_urlencode.asp).
+  - @param customerSessionId The `integration ID` of the customer session. You set this ID when you create a customer session.  You can see existing customer session integration IDs in the Campaign Manager's **Sessions** menu, or via the  [List Application session](https://docs.talon.one/management-api#tag/Customer-data/operation/getApplicationSessions) endpoint.  **Notes**: - There is no length limit for this ID. - It must be URL-encoded. For example, replace spaces with `%20`. [Learn more](https://www.w3schools.com/tags/ref_urlencode.asp).
 
 @return apiGetCustomerSessionRequest
 */
@@ -4945,6 +4981,179 @@ func (r apiIntegrationRewardsCatalogRequest) Execute() (InlineResponse20059, *_n
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type apiIntegrationUpdateLoyaltyCardRequest struct {
+	ctx              _context.Context
+	apiService       *IntegrationApiService
+	loyaltyProgramId int64
+	loyaltyCardId    string
+	body             *UpdateLoyaltyCardRequest
+}
+
+func (r apiIntegrationUpdateLoyaltyCardRequest) Body(body UpdateLoyaltyCardRequest) apiIntegrationUpdateLoyaltyCardRequest {
+	r.body = &body
+	return r
+}
+
+/*
+IntegrationUpdateLoyaltyCard Update loyalty card
+Updates the details of a specific loyalty card. Use this endpoint to modify the card's status and custom attribute values.
+
+You must provide at least one of the following parameters:
+-   `status`
+-  `attributes`
+
+  - @param ctx _context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+  - @param loyaltyProgramId Identifier of the card-based loyalty program containing the loyalty card. You can get the ID with the [List loyalty programs](https://docs.talon.one/management-api#tag/Loyalty/operation/getLoyaltyPrograms) endpoint.
+  - @param loyaltyCardId Identifier of the loyalty card. You can get the identifier with the [List loyalty cards](https://docs.talon.one/management-api#tag/Loyalty-cards/operation/getLoyaltyCards) endpoint.  **Important**: The loyalty card ID requires [URL encoding](https://www.w3schools.com/tags//ref_urlencode.asp) if it contains special characters. For example, you must encode `NewCard2026%` as `NewCard2026%25`.
+
+@return apiIntegrationUpdateLoyaltyCardRequest
+*/
+func (a *IntegrationApiService) IntegrationUpdateLoyaltyCard(ctx _context.Context, loyaltyProgramId int64, loyaltyCardId string) apiIntegrationUpdateLoyaltyCardRequest {
+	return apiIntegrationUpdateLoyaltyCardRequest{
+		apiService:       a,
+		ctx:              ctx,
+		loyaltyProgramId: loyaltyProgramId,
+		loyaltyCardId:    loyaltyCardId,
+	}
+}
+
+/*
+Execute executes the request
+
+	@return LoyaltyCard
+*/
+func (r apiIntegrationUpdateLoyaltyCardRequest) Execute() (LoyaltyCard, *_nethttp.Response, error) {
+	var (
+		localVarHTTPMethod   = _nethttp.MethodPut
+		localVarPostBody     interface{}
+		localVarFormFileName string
+		localVarFileName     string
+		localVarFileBytes    []byte
+		localVarReturnValue  LoyaltyCard
+	)
+
+	localBasePath, err := r.apiService.client.cfg.ServerURLWithContext(r.ctx, "IntegrationApiService.IntegrationUpdateLoyaltyCard")
+	if err != nil {
+		return localVarReturnValue, nil, GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/loyalty_programs/{loyaltyProgramId}/cards/{loyaltyCardId}/update"
+	localVarPath = strings.Replace(localVarPath, "{"+"loyaltyProgramId"+"}", _neturl.QueryEscape(parameterToString(r.loyaltyProgramId, "")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"loyaltyCardId"+"}", _neturl.QueryEscape(parameterToString(r.loyaltyCardId, "")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := _neturl.Values{}
+	localVarFormParams := _neturl.Values{}
+
+	if strlen(r.loyaltyCardId) < 4 {
+		return localVarReturnValue, nil, reportError("loyaltyCardId must have at least 4 elements")
+	}
+	if strlen(r.loyaltyCardId) > 108 {
+		return localVarReturnValue, nil, reportError("loyaltyCardId must have less than 108 elements")
+	}
+
+	if r.body == nil {
+		return localVarReturnValue, nil, reportError("body is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.body
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if auth, ok := auth["api_key_v1"]; ok {
+				var key string
+				if auth.Prefix != "" {
+					key = auth.Prefix + " " + auth.Key
+				} else {
+					key = auth.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := r.apiService.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, localVarFormFileName, localVarFileName, localVarFileBytes)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := r.apiService.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := _ioutil.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ErrorResponseWithStatus
+			err = r.apiService.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v ErrorResponseWithStatus
+			err = r.apiService.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ErrorResponseWithStatus
+			err = r.apiService.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = r.apiService.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type apiJoinLoyaltyProgramRequest struct {
 	ctx              _context.Context
 	apiService       *IntegrationApiService
@@ -5332,7 +5541,7 @@ To see an example of a rollback, see the
 > endpoint to cancel a closed session and create a new one.
 
   - @param ctx _context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-  - @param customerSessionId The `integration ID` of the customer session. You set this ID when you create a customer session.  You can see existing customer session integration IDs in the Campaign Manager's **Sessions** menu, or via the [List Application session](https://docs.talon.one/management-api#tag/Customer-data/operation/getApplicationSessions) endpoint.
+  - @param customerSessionId The `integration ID` of the customer session. You set this ID when you create a customer session.  You can see existing customer session integration IDs in the Campaign Manager's **Sessions** menu, or via the  [List Application session](https://docs.talon.one/management-api#tag/Customer-data/operation/getApplicationSessions) endpoint.
 
 @return apiReopenCustomerSessionRequest
 */
@@ -5494,7 +5703,7 @@ This endpoint automatically changes the session state from `closed` to
 > and [this tutorial](https://docs.talon.one/docs/dev/tutorials/partially-returning-a-session).
 
   - @param ctx _context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-  - @param customerSessionId The `integration ID` of the customer session. You set this ID when you create a customer session.  You can see existing customer session integration IDs in the Campaign Manager's **Sessions** menu, or via the [List Application session](https://docs.talon.one/management-api#tag/Customer-data/operation/getApplicationSessions) endpoint.
+  - @param customerSessionId The `integration ID` of the customer session. You set this ID when you create a customer session.  You can see existing customer session integration IDs in the Campaign Manager's **Sessions** menu, or via the  [List Application session](https://docs.talon.one/management-api#tag/Customer-data/operation/getApplicationSessions) endpoint.
 
 @return apiReturnCartItemsRequest
 */
@@ -5647,22 +5856,25 @@ func (r apiSyncCatalogRequest) Body(body CatalogSyncRequest) apiSyncCatalogReque
 SyncCatalog Sync cart item catalog
 Perform the following actions for a given cart item catalog:
 
-- Add an item to the catalog.
-- Add multiple items to the catalog.
-- Update the attributes of an item in the catalog.
-- Update the attributes of multiple items in the catalog.
-- Remove an item from the catalog.
-- Remove multiple items from the catalog.
+  - Add an item to the catalog.
+  - Add multiple items to the catalog.
+  - Update the attributes of an item in the catalog.
+  - Update the attributes of multiple items in the catalog.
+  - Remove an item from the catalog.
+  - Remove multiple items from the catalog.
+  - Add a [price adjustment](https://docs.talon.one/docs/dev/integration-guides/set-up-price-types#price-adjustments)
+    to an item in the catalog.
 
 You can either add, update, or delete up to 1000 cart items in a single
 request. Each item synced to a catalog must have a unique `SKU`.
+
+For examples of each action, see the request body.
 
 > [!important] You can perform only one type of action in a single sync
 request. Syncing items with duplicate `SKU` values in a single request
 returns an error message with a `400` status code.
 
-For more information, read [managing cart item
-catalogs](https://docs.talon.one/docs/product/account/dev-tools/managing-cart-item-catalogs).
+For more information, see [Sync a cart item catalog best practices](https://docs.talon.one/docs/dev/integration-guides/sync-cic#best-practices) and [Managing cart item catalogs](https://docs.talon.one/docs/product/account/dev-tools/managing-cart-item-catalogs).
 
 ### Filtering cart items
 
@@ -5696,8 +5908,6 @@ The `filters` array contains an object with the following properties:
     **Note:** `GE`, `LE`, `GT`, `LT` are for numeric values only.
 
 - `value`: The value of the attribute selected in `attr`.
-
-For request examples of each action, see the **Request Body** examples.
 
   - @param ctx _context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
   - @param catalogId The ID of the catalog. You can find the ID in the Campaign Manager in **Account** > **Tools** > **Cart item catalogs**.
@@ -6625,7 +6835,8 @@ func (r apiUpdateAudienceCustomersAttributesRequest) Body(body map[string]interf
 
 /*
 UpdateAudienceCustomersAttributes Update profile attributes for all customers in audience
-Update the specified profile attributes to the provided values for all customers in the specified audience.
+Update the specified profile attributes to the provided values for all
+customers in the specified audience.
 
   - @param ctx _context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
   - @param audienceId The ID of the audience.
@@ -6761,9 +6972,11 @@ func (r apiUpdateAudienceV2Request) Body(body UpdateAudience) apiUpdateAudienceV
 
 /*
 UpdateAudienceV2 Update audience name
-Update the name of the given audience created by a third-party integration. Sending a request to this endpoint does **not** trigger the Rule Engine.
+Update the name of the given audience created by a third-party integration.
+Sending a request to this endpoint does **not** trigger the Rule Engine.
 
-To update the audience's members, use the [Update customer profile](#tag/Customer-profiles/operation/updateCustomerProfileV2) endpoint.
+To update the audience's members, use the [Update customer
+profile](#tag/Customer-profiles/operation/updateCustomerProfileV2) endpoint.
 
   - @param ctx _context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
   - @param audienceId The ID of the audience.
@@ -7091,7 +7304,7 @@ You can use this endpoint to:
 > - [Archived campaigns](https://docs.talon.one/docs/product/campaigns/managing-campaigns#archiving-a-campaign) are not considered in rule evaluation when `runRuleEngine` is `true`.
 
   - @param ctx _context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-  - @param integrationId The integration identifier for this customer profile. Must be: - Unique within the deployment. - Stable for the customer. Do not use an ID that the customer can update themselves. For example, you can use a database ID.  Once set, you cannot update this identifier. **Note**: It must be URL-encoded. For example, replace spaces with `%20`. [Learn more](https://www.w3schools.com/tags/ref_urlencode.asp).
+  - @param integrationId The integration identifier for this customer profile. Must be:  - Unique within the deployment.  - Stable for the customer. Do not use an ID that the customer can update themselves. For example, you can use a database ID.   Once set, you cannot update this identifier.  **Note**: It must be URL-encoded. For example, replace spaces with `%20`. [Learn more](https://www.w3schools.com/tags/ref_urlencode.asp).
 
 @return apiUpdateCustomerProfileV2Request
 */
@@ -7477,7 +7690,7 @@ For more information, see:
 - The [integration tutorial](https://docs.talon.one/docs/dev/tutorials/integrating-talon-one).
 
   - @param ctx _context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-  - @param customerSessionId The `integration ID` of the customer session. You set this ID when you create a customer session.  You can see existing customer session integration IDs in the Campaign Manager's **Sessions** menu, or via the [List Application session](https://docs.talon.one/management-api#tag/Customer-data/operation/getApplicationSessions) endpoint. **Notes**: - There is no length limit for this ID. - It must be URL-encoded. For example, replace spaces with `%20`. [Learn more](https://www.w3schools.com/tags/ref_urlencode.asp).
+  - @param customerSessionId The `integration ID` of the customer session. You set this ID when you create a customer session.  You can see existing customer session integration IDs in the Campaign Manager's **Sessions** menu, or via the  [List Application session](https://docs.talon.one/management-api#tag/Customer-data/operation/getApplicationSessions) endpoint.  **Notes**: - There is no length limit for this ID. - It must be URL-encoded. For example, replace spaces with `%20`. [Learn more](https://www.w3schools.com/tags/ref_urlencode.asp).
 
 @return apiUpdateCustomerSessionV2Request
 */

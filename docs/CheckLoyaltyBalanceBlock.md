@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **Type** | Pointer to **string** | Identifies the block variant and determines which additional properties are present in it. | 
 **Tags** | Pointer to **[]string** | Semantic labels attached to this block. | [optional] [readonly] 
 **Operator** | Pointer to **string** | An indicator of how the block compares the balance to the value. | 
-**Program** | Pointer to [**CheckLoyaltyBalanceBlockProgram**](CheckLoyaltyBalanceBlock_program.md) |  | 
+**Program** | Pointer to [**LoyaltyProgramBlockReference**](LoyaltyProgramBlockReference.md) |  | 
 **Subledger** | Pointer to **string** | The name of the subledger to check the balance of. Can be empty if this block checks the loyalty program&#39;s main ledger balance instead of a subledger. A subledger can only be used when the loyalty program has subledgers enabled. | 
 **Balance** | Pointer to **string** | The type of balance to check:  - &#x60;current&#x60; is the sum of currently active points  - &#x60;pending&#x60; is the sum of pending points.  - &#x60;negative&#x60; is the sum of negative points. It cannot be used with a subledger.  - &#x60;tentativeCurrent&#x60; is the tentative points balance within the current open customer session. | 
 **Value** | Pointer to **float32** | The numeric value to compare the balance against. | 
@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 
 ### NewCheckLoyaltyBalanceBlock
 
-`func NewCheckLoyaltyBalanceBlock(type_ string, operator string, program CheckLoyaltyBalanceBlockProgram, subledger string, balance string, value float32, ) *CheckLoyaltyBalanceBlock`
+`func NewCheckLoyaltyBalanceBlock(type_ string, operator string, program LoyaltyProgramBlockReference, subledger string, balance string, value float32, ) *CheckLoyaltyBalanceBlock`
 
 NewCheckLoyaltyBalanceBlock instantiates a new CheckLoyaltyBalanceBlock object
 This constructor will assign default values to properties that have it defined,
@@ -125,20 +125,20 @@ SetOperator sets Operator field to given value.
 
 ### GetProgram
 
-`func (o *CheckLoyaltyBalanceBlock) GetProgram() CheckLoyaltyBalanceBlockProgram`
+`func (o *CheckLoyaltyBalanceBlock) GetProgram() LoyaltyProgramBlockReference`
 
 GetProgram returns the Program field if non-nil, zero value otherwise.
 
 ### GetProgramOk
 
-`func (o *CheckLoyaltyBalanceBlock) GetProgramOk() (*CheckLoyaltyBalanceBlockProgram, bool)`
+`func (o *CheckLoyaltyBalanceBlock) GetProgramOk() (*LoyaltyProgramBlockReference, bool)`
 
 GetProgramOk returns a tuple with the Program field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetProgram
 
-`func (o *CheckLoyaltyBalanceBlock) SetProgram(v CheckLoyaltyBalanceBlockProgram)`
+`func (o *CheckLoyaltyBalanceBlock) SetProgram(v LoyaltyProgramBlockReference)`
 
 SetProgram sets Program field to given value.
 

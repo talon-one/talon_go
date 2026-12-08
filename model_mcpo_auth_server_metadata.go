@@ -29,6 +29,8 @@ type MCPOAuthServerMetadata struct {
 	GrantTypesSupported []string `json:"grant_types_supported"`
 	// List of supported PKCE code challenge methods.
 	CodeChallengeMethodsSupported []string `json:"code_challenge_methods_supported"`
+	// List of supported client authentication methods at the token endpoint. Public clients use `none`; confidential clients use `client_secret_post` or `client_secret_basic`.
+	TokenEndpointAuthMethodsSupported *[]string `json:"token_endpoint_auth_methods_supported,omitempty"`
 }
 
 // NewMCPOAuthServerMetadata instantiates a new MCPOAuthServerMetadata object
@@ -223,6 +225,38 @@ func (o *MCPOAuthServerMetadata) SetCodeChallengeMethodsSupported(v []string) {
 	o.CodeChallengeMethodsSupported = v
 }
 
+// GetTokenEndpointAuthMethodsSupported returns the TokenEndpointAuthMethodsSupported field value if set, zero value otherwise.
+func (o *MCPOAuthServerMetadata) GetTokenEndpointAuthMethodsSupported() []string {
+	if o == nil || o.TokenEndpointAuthMethodsSupported == nil {
+		var ret []string
+		return ret
+	}
+	return *o.TokenEndpointAuthMethodsSupported
+}
+
+// GetTokenEndpointAuthMethodsSupportedOk returns a tuple with the TokenEndpointAuthMethodsSupported field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *MCPOAuthServerMetadata) GetTokenEndpointAuthMethodsSupportedOk() (*[]string, bool) {
+	if o == nil || o.TokenEndpointAuthMethodsSupported == nil {
+		return nil, false
+	}
+	return o.TokenEndpointAuthMethodsSupported, true
+}
+
+// HasTokenEndpointAuthMethodsSupported returns a boolean if a field has been set.
+func (o *MCPOAuthServerMetadata) HasTokenEndpointAuthMethodsSupported() bool {
+	if o != nil && o.TokenEndpointAuthMethodsSupported != nil {
+		return true
+	}
+
+	return false
+}
+
+// SetTokenEndpointAuthMethodsSupported gets a reference to the given []string and assigns it to the TokenEndpointAuthMethodsSupported field.
+func (o *MCPOAuthServerMetadata) SetTokenEndpointAuthMethodsSupported(v []string) {
+	o.TokenEndpointAuthMethodsSupported = &v
+}
+
 func (o MCPOAuthServerMetadata) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if true {
@@ -245,6 +279,9 @@ func (o MCPOAuthServerMetadata) MarshalJSON() ([]byte, error) {
 	}
 	if true {
 		toSerialize["code_challenge_methods_supported"] = o.CodeChallengeMethodsSupported
+	}
+	if o.TokenEndpointAuthMethodsSupported != nil {
+		toSerialize["token_endpoint_auth_methods_supported"] = o.TokenEndpointAuthMethodsSupported
 	}
 	return json.Marshal(toSerialize)
 }
