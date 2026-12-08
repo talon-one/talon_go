@@ -3,6 +3,7 @@ name: Publish package after release was published
 on:
   release:
     types: [released]
+  workflow_dispatch:
 
 permissions:
   contents: write
