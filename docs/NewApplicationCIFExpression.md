@@ -79,7 +79,7 @@ HasCreatedBy returns a boolean if a field has been set.
 
 ### GetExpression
 
-`func (o *NewApplicationCIFExpression) GetExpression() []map[string]interface{}`
+`func (o *NewApplicationCIFExpression) GetExpression() []interface{}`
 
 GetExpression returns the Expression field if non-nil, zero value otherwise.
 
@@ -92,7 +92,7 @@ and a boolean to check if the value has been set.
 
 ### SetExpression
 
-`func (o *NewApplicationCIFExpression) SetExpression(v []map[string]interface{})`
+`func (o *NewApplicationCIFExpression) SetExpression(v []interface{})`
 
 SetExpression sets Expression field to given value.
 
